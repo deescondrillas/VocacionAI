@@ -18,47 +18,38 @@ flowchart LR
 ## Ejecución
 
 Clonar el repositorio
-```bash
+```
 git clone https://github.com/deescondrillas/VocacionAI.git
 cd VocacionAI
 ```
 Instalar dependencias en entorno virtual
-```bash
-python3.12 -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
+```
+python3.12 -m venv .venv && source .venv/bin/activate   # windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 Ejecutar la app
-```bash
+```
 ollama serve &                       # Abrir Ollama
 ollama pull qwen2.5:7b               # ~4.7 GB
 streamlit run app/main.py            # abrir (http://localhost:8501)
 ```
 
+[Video de presentación ejecutiva](https://drive.google.com/drive/folders/1Nb9ij-EaDq0UTpTddHdyBZfMFUr31pbJ)
+
 ---
 
 ## Estructura del repositorio
 
-```
+```diff
 📂 VocacionAI
-├─ README.md
-├─ config.py
-├─ requirements.txt
 ├─ 📁 .streamlit/
-├─ 📂 agent/
-│  ├─ agent.py
-│  ├─ audit.py
-│  ├─ guardrails.py
-│  ├─ llm.py
-│  ├─ schemas.py
-│  └─ tools.py
+├─ 📁 agent/
 ├─ 📂 app/
 │  ├─ graph.py
-│  └─ main.py
-├─ 📂 core/
-│  ├─ catalog.py
-│  ├─ fallback.py
-│  ├─ recommender.py
-│  ├─ skill_index.py
-│  └─ validate_catalog.py
-└─ 📁 data/
++  └─ main.py
+├─ 📁 core/
+├─ 📁 data/
+├─ README.md
+├─ config.py
+└─ requirements.txt
 ```
