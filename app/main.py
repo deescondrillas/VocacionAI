@@ -189,7 +189,7 @@ def _test_step() -> None:
 
 def _add() -> None:
     clave = S.get("add_career")
-    if clave and all(c["clave"] != clave for c in S.choices):
+    if clave in _careers() and all(c["clave"] != clave for c in S.choices):
         S.choices.append({"clave": clave})
     S.add_career = None
 
