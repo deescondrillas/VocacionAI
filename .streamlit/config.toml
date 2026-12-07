@@ -1,0 +1,8 @@
+# Franco De Escondrillas ft. Claude Code · 2026-12-06
+# Tema oscuro fijo con la paleta de VocacionAI
+[theme]
+base = "dark"
+primaryColor = "#CC6D66"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#262730"
+textColor = "#F2F2F2"

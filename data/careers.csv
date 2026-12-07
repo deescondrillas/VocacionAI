@@ -1,0 +1,45 @@
+clave,nombre,escuela,cip
+ARQ,Arquitectura,"Escuela de Arquitectura, Arte y Diseño",04.0201
+LAD,Licenciatura en Arte Digital,"Escuela de Arquitectura, Arte y Diseño",50.9999
+LDI,Licenciatura en Diseño,"Escuela de Arquitectura, Arte y Diseño",50.0404
+LUB,Licenciatura en Urbanismo,"Escuela de Arquitectura, Arte y Diseño",04.0201
+LEC,Licenciatura en Economía,Escuela de Ciencias Sociales y Gobierno,45.0601
+LED,Licenciatura en Derecho,Escuela de Ciencias Sociales y Gobierno,22.0101
+LRI,Licenciatura en Relaciones Internacionales,Escuela de Ciencias Sociales y Gobierno,45.0901
+LTP,Licenciatura en Gobierno y Transformación Pública,Escuela de Ciencias Sociales y Gobierno,44.0401
+LC,Licenciatura en Comunicación y Producción Digital,Escuela de Humanidades y Educación,09.0102
+LEI,Licenciatura en Innovación y Transformación Educativa,Escuela de Humanidades y Educación,13.0101
+LHD,Licenciatura en Humanidades Digitales e Inteligencia Artificial,Escuela de Humanidades y Educación,30.5202
+LLE,Licenciatura en Letras y Emprendimiento Editorial,Escuela de Humanidades y Educación,16.0905
+LTM,Licenciatura en Tecnología y Producción Musical,Escuela de Humanidades y Educación,50.0901
+IDM,Ingeniería en Inteligencia Artificial y Ciencia de Datos,Escuela de Humanidades y Educación,27.0301
+IRS,Ingeniería en Robótica y Sistemas Inteligentes,Escuela de Humanidades y Educación,14.0901
+ITC,Ingeniería en Tecnologías Computacionales,Escuela de Humanidades y Educación,11.0701
+ITD,Ingeniería en Transformación Digital de Negocios,Escuela de Humanidades y Educación,52.1201
+IAG,Ingeniería en Biosistemas Agroalimentarios,Escuela de Humanidades y Educación,01.1102
+IAL,Ingeniería en Alimentos,Escuela de Humanidades y Educación,01.1002
+IBT,Ingeniería en Biotecnología,Escuela de Humanidades y Educación,26.1201
+IC,Ingeniería Civil,Escuela de Humanidades y Educación,14.0801
+IDS,Ingeniería en Desarrollo Sustentable,Escuela de Humanidades y Educación,14.1401
+IE,Ingeniería en Electrónica y Semiconductores,Escuela de Humanidades y Educación,14.1001
+IFI,Ingeniería en Física Industrial,Escuela de Humanidades y Educación,14.1201
+IID,Ingeniería en Innovación y Desarrollo,Escuela de Humanidades y Educación,14.0101
+IIS,Ingeniería Industrial y de Sistemas,Escuela de Humanidades y Educación,14.3501
+IM,Ingeniería Mecánica,Escuela de Humanidades y Educación,14.1901
+IMD,Ingeniería Biomédica,Escuela de Humanidades y Educación,14.0501
+IMT,Ingeniería en Mecatrónica,Escuela de Humanidades y Educación,14.1001
+INA,Ingeniería en Nanotecnología y Materiales,Escuela de Humanidades y Educación,14.3101
+IQ,Ingeniería Química,Escuela de Humanidades y Educación,14.0701
+LBC,Licenciatura en Biociencias,Escuela de Medicina y Ciencias de la Salud,51.1201
+LNB,Licenciatura en Nutrición y Bienestar Integral,Escuela de Medicina y Ciencias de la Salud,19.0501
+LPS,Licenciatura en Psicología Clínica y de la Salud,Escuela de Medicina y Ciencias de la Salud,42.0101
+MC,Médico Cirujano,Escuela de Medicina y Ciencias de la Salud,51.1201
+MO,Médico Cirujano Odontólogo,Escuela de Medicina y Ciencias de la Salud,51.0401
+CPF,Licenciatura en Contaduría Pública y Finanzas,Escuela de Negocios,52.0301
+LAE,Licenciatura en Estrategia y Transformación de Negocios,Escuela de Negocios,52.0201
+LAF,Licenciatura en Finanzas,Escuela de Negocios,52.0801
+LDE,Licenciatura en Emprendimiento e Innovación,Escuela de Negocios,52.0703
+LDO,Licenciatura en Desarrollo de Talento y Cultura Organizacional,Escuela de Negocios,52.1003
+LEM,Licenciatura en Mercadotecnia,Escuela de Negocios,52.1401
+LIN,Licenciatura en Negocios Internacionales,Escuela de Negocios,52.1101
+LIT,Licenciatura en Inteligencia de Negocios,Escuela de Negocios,52.0201

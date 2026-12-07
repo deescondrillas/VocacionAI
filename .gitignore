@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+.venv/
+*.local/
+.env
+chroma/
+CLAUDE.md
+data/raw/
+results/logs/
+results/eval/*/progress*.txt

@@ -1,0 +1,869 @@
+[
+  {
+    "id": "AUT-01",
+    "nombre": "Autoconocimiento y proyecto de vida",
+    "descripcion": "Identifica sus intereses, fortalezas, valores y áreas de mejora, y los usa para formular metas personales y académicas realistas. Revisa periódicamente su proyecto de vida y explora distintas opciones de carrera antes de decidir.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0101"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Autogestión) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "AUT-02",
+    "nombre": "Organización del tiempo y estudio autónomo",
+    "descripcion": "Planea tareas con prioridades y fechas, elige técnicas de estudio adecuadas, da seguimiento a su avance y pide ayuda a tiempo. Mantiene la constancia ante distractores y aprende de los errores. Evalúa al final de cada semana qué le funcionó y qué debe ajustar.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0102"
+    ],
+    "carreras": [],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Autogestión) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "AUT-03",
+    "nombre": "Bienestar y autorregulación emocional",
+    "descripcion": "Reconoce sus emociones y su nivel de estrés, aplica estrategias para manejarlos, como respiración, descanso y apoyo social, y cuida su salud física y mental. Se adapta a situaciones de presión sin perder el rumbo.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "AUT-01"
+    ],
+    "competencias_tec": [
+      "SEG0102"
+    ],
+    "carreras": [],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Autogestión) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "CIE-01",
+    "nombre": "Método científico y pensamiento experimental",
+    "descripcion": "Formula preguntas investigables e hipótesis, diseña experimentos sencillos controlando variables, registra mediciones con unidades y error, y concluye con base en evidencia. Distingue explicaciones científicas de creencias sin sustento. Comunica los resultados de una investigación sencilla con tablas, gráficas y conclusiones fundamentadas.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0502"
+    ],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Ciencias Naturales, Experimentales y Tecnología I (1er sem.), propósito 1"
+  },
+  {
+    "id": "CIE-02",
+    "nombre": "Biología: seres vivos y salud",
+    "descripcion": "Explica la organización de los seres vivos desde la célula hasta los ecosistemas, la herencia y los procesos que mantienen la vida, y relaciona hábitos con salud y bienestar. Interpreta modelos y esquemas biológicos.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "CIE-01"
+    ],
+    "competencias_tec": [
+      "SEG0502"
+    ],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) CNEyT III (3er sem., propósitos 3 y 6: flujos en ecosistemas, fotosíntesis), CNEyT IV (4º sem., propósitos 7-8: biomoléculas, respiración) y CNEyT VI (6º sem., propósitos 2-8: célula, ADN, herencia, evolución). El tema de hábitos y salud es propuesta del proyecto"
+  },
+  {
+    "id": "CIE-03",
+    "nombre": "Física: movimiento, fuerzas y energía",
+    "descripcion": "Describe y predice el movimiento con velocidad, aceleración y gráficas, aplica las leyes de Newton y la conservación de la energía, y resuelve problemas cuantitativos con unidades coherentes. Conecta estas ideas con estructuras, máquinas y objetos de uso diario.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "CIE-01",
+      "MAT-02"
+    ],
+    "competencias_tec": [
+      "S26DI0001"
+    ],
+    "carreras": [
+      "LDI",
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) CNEyT II (2º sem., energía) y CNEyT V (5º sem., propósitos 1-3: caída libre, movimiento rectilíneo uniforme, acción y reacción); EXANI-II Pensamiento matemático (estimación de trayectorias)"
+  },
+  {
+    "id": "CIE-04",
+    "nombre": "Química: materia y reacciones",
+    "descripcion": "Describe la estructura de la materia y la tabla periódica, balancea reacciones y calcula cantidades con el mol, y reconoce propiedades de ácidos, bases y materiales. Relaciona reacciones con procesos industriales y ambientales.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "CIE-01",
+      "MAT-02"
+    ],
+    "competencias_tec": [
+      "SEG0502"
+    ],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) CNEyT I (1er sem., propósitos 5-6: átomo, iones, moléculas), CNEyT III (3er sem., propósito 4) y CNEyT IV (4º sem., propósitos 1-5: reacciones, balanceo, ácidos y bases, óxido-reducción; incluye mol y masa molar)"
+  },
+  {
+    "id": "CIE-05",
+    "nombre": "Electricidad y electrónica básica",
+    "descripcion": "Analiza circuitos simples con voltaje, corriente y resistencia, explica cómo se genera y se transmite la energía eléctrica y reconoce componentes electrónicos básicos. Prepara para cursos de física universitaria y sistemas computacionales.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "CIE-03"
+    ],
+    "competencias_tec": [
+      "S26TC0009"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) CNEyT V (5º sem., propósito 7: fundamentos de magnetismo y electricidad). El análisis de circuitos y componentes electrónicos no aparece en el currículum fundamental: es propuesta del proyecto como preparación universitaria (en el MCCEMS aparece en capacitación para el trabajo, Electrónica)"
+  },
+  {
+    "id": "CIE-06",
+    "nombre": "Ecología y sustentabilidad",
+    "descripcion": "Analiza cómo las actividades humanas afectan los ecosistemas, el clima y los recursos, evalúa soluciones con criterios ambientales y sociales y propone acciones concretas de consumo, diseño o política que reducen el impacto.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "CIE-01"
+    ],
+    "competencias_tec": [
+      "SEG0404",
+      "S26DI0005"
+    ],
+    "carreras": [
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) CNEyT III (3er sem., propósitos 1, 3 y 7: sistema terrestre, flujos de materia y energía, actividad humana y subsistemas terrestres); la evaluación de soluciones de diseño o política es propuesta del proyecto"
+  },
+  {
+    "id": "CMU-01",
+    "nombre": "Comunicación asertiva y escucha activa",
+    "descripcion": "Expresa necesidades y opiniones con claridad y respeto, escucha sin interrumpir, parafrasea para confirmar que entendió y adapta el mensaje a su interlocutor. Reconoce las señales no verbales en una conversación. Maneja desacuerdos sin agredir ni callar, cuidando la relación con la otra persona.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0604",
+      "SEG0401"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Comunicación) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "CMU-02",
+    "nombre": "Presentación de ideas ante audiencias",
+    "descripcion": "Presenta proyectos o propuestas a públicos distintos con estructura clara, apoyos visuales efectivos y manejo de la voz y del lenguaje corporal. Responde preguntas y comunica ideas técnicas de manera comprensible. Ensaya y mejora su exposición a partir de los comentarios que recibe.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "CMU-01"
+    ],
+    "competencias_tec": [
+      "SEG0601",
+      "SEG0603"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Comunicación) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "COL-01",
+    "nombre": "Trabajo en equipo",
+    "descripcion": "Participa en equipos distribuyendo tareas, cumpliendo acuerdos y valorando aportaciones distintas. Da y recibe retroalimentación con respeto y contribuye a un resultado común. Resuelve desacuerdos internos con diálogo, apoya a quien se atrasa y reconoce el trabajo de sus compañeros, tanto en proyectos escolares como en actividades comunitarias.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0302"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Colaboración) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "COL-02",
+    "nombre": "Liderazgo y negociación",
+    "descripcion": "Coordina a un grupo, motiva y media entre posturas diferentes y negocia acuerdos que consideran los intereses de todas las partes. Maneja el conflicto de forma constructiva y asume responsabilidad por las decisiones del equipo.",
+    "tipo": "blanda",
+    "nivel": 3,
+    "prerrequisitos": [
+      "COL-01"
+    ],
+    "competencias_tec": [
+      "SEG0303",
+      "SEG0302"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Colaboración) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "COM-01",
+    "nombre": "Comprensión lectora",
+    "descripcion": "Localiza información explícita, interpreta el sentido global y las ideas implícitas de textos expositivos, literarios y de participación social, y valora la postura del autor y la forma del texto. Distingue tema, idea principal y propósito, y resume con palabras propias lo leído.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0602"
+    ],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Lengua y Comunicación I (1er sem., propósitos 3 y 5: ideas principales y secundarias, paratexto) y III (3er sem., propósito 1: sentido global e intención del autor); EXANI-II Comunicación (localizar, interpretar, evaluar)"
+  },
+  {
+    "id": "COM-02",
+    "nombre": "Redacción y gramática del español",
+    "descripcion": "Redacta párrafos y textos breves claros, con concordancia, cohesión, puntuación y ortografía correctas, y ajusta el registro al destinatario. Revisa y corrige borradores propios y ajenos, y organiza las ideas con introducción, desarrollo y cierre.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [
+      "COM-01"
+    ],
+    "competencias_tec": [
+      "SEG0602"
+    ],
+    "carreras": [
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Lengua y Comunicación I (1er sem., propósitos 3, 4 y 6: claridad, coherencia, concordancia, tipos de párrafo, puntuación, conectores); EXANI-II Comunicación (concordancia, cohesión, ortografía, puntuación)"
+  },
+  {
+    "id": "COM-03",
+    "nombre": "Argumentación escrita",
+    "descripcion": "Plantea una tesis, la sostiene con razones y evidencia, anticipa objeciones y concluye en ensayos, reseñas o artículos de opinión. Reconoce falacias comunes y distingue hechos de opiniones. Usa conectores lógicos para que el razonamiento sea fácil de seguir.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "COM-01",
+      "COM-02"
+    ],
+    "competencias_tec": [
+      "SEG0503",
+      "SEG0602",
+      "S26D0002"
+    ],
+    "carreras": [
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Lengua y Comunicación I (1er sem., propósito 4: párrafo argumentativo) y III (3er sem., propósitos 1 y 6: postura frente al texto, reseña crítica); EXANI-II Comunicación (ensayo, artículo de opinión, reseña)"
+  },
+  {
+    "id": "COM-04",
+    "nombre": "Análisis literario y cultural",
+    "descripcion": "Interpreta cuentos, poemas y otros textos literarios identificando narrador, estructura, figuras retóricas y contexto cultural, y relaciona obras con experiencias propias y con otras expresiones artísticas. Explica cómo el lenguaje crea sentido y emociones.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "COM-01"
+    ],
+    "competencias_tec": [
+      "S26DI0004"
+    ],
+    "carreras": [
+      "LDI",
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Lengua y Comunicación III (3er sem., propósitos 2-5: movimientos literarios, géneros, subgéneros narrativos, figuras retóricas); EXANI-II Comunicación (ámbito literario: cuento y poema)"
+  },
+  {
+    "id": "COM-05",
+    "nombre": "Expresión oral y debate",
+    "descripcion": "Expone ideas de forma oral con estructura y claridad, adapta tono y vocabulario a la audiencia, usa apoyos visuales y responde preguntas. Participa en debates y mesas redondas respetando turnos, argumentando con datos y reformulando la postura ajena antes de refutarla.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "COM-02"
+    ],
+    "competencias_tec": [
+      "SEG0601"
+    ],
+    "carreras": [
+      "LED",
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Lengua y Comunicación I (1er sem., propósitos 7-8: lectura en voz alta y exposición oral) y III (3er sem., propósito 7: exposición oral formal en foros). El debate como tal es extensión propuesta por el proyecto"
+  },
+  {
+    "id": "COM-06",
+    "nombre": "Investigación documental y citación",
+    "descripcion": "Busca y selecciona fuentes confiables, toma notas, contrasta información, parafrasea y cita con un formato reconocido, y estructura un trabajo de investigación breve con pregunta, desarrollo y conclusiones. Evita el plagio y reconoce el sesgo y la vigencia de las fuentes.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "COM-03"
+    ],
+    "competencias_tec": [
+      "SEG0602",
+      "S26D0008",
+      "S26AR0008"
+    ],
+    "carreras": [
+      "LED",
+      "LDI",
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital II (2º sem., propósito 3: investigación digital) y Conciencia Histórica III (6º sem., propósitos 1-2: tipos de fuentes y evaluación de su validez); EXANI-II Comunicación (prólogo, ensayo, reseña; ámbito de estudio). La citación formal no aparece como propósito: es propuesta del proyecto"
+  },
+  {
+    "id": "CRE-01",
+    "nombre": "Creatividad y generación de ideas",
+    "descripcion": "Genera muchas ideas ante un reto con técnicas como lluvia de ideas, analogías y restricciones, combina ideas distintas y se atreve a proponer soluciones poco convencionales. Acepta el error como parte del proceso.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0201"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Creatividad e Innovación) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "CRE-02",
+    "nombre": "Prototipado e innovación para retos reales",
+    "descripcion": "Convierte una idea en un prototipo sencillo, lo prueba con usuarios reales, recoge retroalimentación e itera. Valora la utilidad y viabilidad de una propuesta para una necesidad social o comunitaria. Documenta el proceso para que otros puedan entender y mejorar la propuesta.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "CRE-01"
+    ],
+    "competencias_tec": [
+      "SEG0201",
+      "SEG0202"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Creatividad e Innovación) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "DIG-01",
+    "nombre": "Herramientas digitales y búsqueda de información",
+    "descripcion": "Usa con soltura procesadores de texto, presentaciones, almacenamiento en la nube y herramientas de colaboración en línea, y busca información con estrategias de filtrado. Organiza archivos y versiona sus trabajos para compartirlos con otras personas.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0701"
+    ],
+    "carreras": [
+      "ITC",
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital I (1er sem., propósitos 1, 2 y 6: dispositivos, software y uso de recursos digitales) y Cultura Digital II (2º sem., propósitos 1-3: herramientas digitales, colaboración y búsqueda de información)"
+  },
+  {
+    "id": "DIG-02",
+    "nombre": "Ciudadanía digital y seguridad en línea",
+    "descripcion": "Protege su identidad y sus datos con contraseñas robustas y buenas prácticas de privacidad, reconoce fraudes, desinformación y riesgos en redes sociales, y actúa con respeto y legalidad en entornos digitales, incluidos derechos de autor y huella digital.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [
+      "DIG-01"
+    ],
+    "competencias_tec": [
+      "SEG0701",
+      "SEG0403"
+    ],
+    "carreras": [
+      "LED",
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital I (1er sem., propósitos 3, 5 y 6: impacto de la tecnología, normatividad del ciberespacio, seguridad y uso responsable)"
+  },
+  {
+    "id": "DIG-03",
+    "nombre": "Pensamiento computacional",
+    "descripcion": "Descompone problemas en partes, reconoce patrones, abstrae lo esencial y expresa soluciones como secuencias de pasos o diagramas de flujo. Evalúa si un procedimiento es correcto y eficiente, y prueba la solución con casos de entrada distintos.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [
+      "DIG-01",
+      "MAT-01"
+    ],
+    "competencias_tec": [
+      "C26TC0002",
+      "C26TC0001"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital I (1er sem., propósitos 7-8: resolución de problemas algorítmicos con diagramas de flujo y elementos del lenguaje algorítmico)"
+  },
+  {
+    "id": "DIG-04",
+    "nombre": "Análisis de datos con hojas de cálculo",
+    "descripcion": "Captura, limpia y organiza datos en hojas de cálculo, aplica fórmulas y tablas dinámicas, y construye gráficos que comunican hallazgos de forma honesta. Documenta supuestos y verifica la calidad de los datos antes de sacar conclusiones.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [
+      "DIG-01"
+    ],
+    "competencias_tec": [
+      "C26TI0001",
+      "S26D0006"
+    ],
+    "carreras": [
+      "ITC",
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital II (2º sem., propósito 4: procesar datos con software para medidas de tendencia central, dispersión y gráficas) y Cultura Digital I (uso de hojas de cálculo); EXANI-II Pensamiento matemático (representación gráfica de información). Fórmulas y tablas dinámicas: propuesta del proyecto"
+  },
+  {
+    "id": "DIG-05",
+    "nombre": "Programación básica",
+    "descripcion": "Escribe programas sencillos en un lenguaje como Python con variables, condicionales, ciclos, funciones y listas, los prueba y depura, y los usa para automatizar tareas o procesar datos pequeños. Lee código ajeno y explica qué hace.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "DIG-03",
+      "MAT-02"
+    ],
+    "competencias_tec": [
+      "S26SI0005",
+      "C26TC0002"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Cultura Digital I (1er sem., propósito 8: variables, operadores, estructuras condicionales y repetitivas, a nivel de lenguaje algorítmico). El uso de Python y la depuración son propuesta del proyecto como preparación universitaria"
+  },
+  {
+    "id": "HUM-01",
+    "nombre": "Ética y convivencia",
+    "descripcion": "Reflexiona sobre dilemas morales, valores y derechos, justifica sus decisiones con razones y considera el punto de vista de otras personas. Reconoce prejuicios y propone formas de convivencia respetuosa en contextos escolares y comunitarios.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0402",
+      "SEG0401"
+    ],
+    "carreras": [
+      "LED",
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Filosófico y Humanidades II (2º sem., propósito 2: fundamentos éticos y su aplicación en la vida cotidiana)"
+  },
+  {
+    "id": "HUM-02",
+    "nombre": "Lógica y razonamiento filosófico",
+    "descripcion": "Identifica premisas y conclusiones, distingue razonamientos válidos de falaces, construye argumentos deductivos e inductivos simples y analiza ideas filosóficas sobre conocimiento, ser humano y sociedad. Ordena sus ideas con rigor. Aplica estas herramientas para analizar discursos públicos y textos de opinión.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "COM-01"
+    ],
+    "competencias_tec": [
+      "SEG0503",
+      "C26D0001"
+    ],
+    "carreras": [
+      "LED",
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Filosófico y Humanidades III (3er sem., propósito 1: construcción y evaluación de argumentos, detección de falacias, debate) y I (1er sem., propósito 4: conocimiento, ciencia y grados de verdad); EXANI-II Comprensión lectora (evaluación de argumentos)"
+  },
+  {
+    "id": "HUM-03",
+    "nombre": "Apreciación y expresión artística",
+    "descripcion": "Analiza obras artísticas y manifestaciones culturales con vocabulario básico de forma, color, composición y contexto, expresa ideas propias en un medio visual, sonoro o escénico y explica sus decisiones creativas. Valora la diversidad de tradiciones.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "HUM-01"
+    ],
+    "competencias_tec": [
+      "S26DI0004",
+      "C26DI0003"
+    ],
+    "carreras": [
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Filosófico y Humanidades III (3er sem., propósito 3: análisis crítico del arte y las categorías estéticas). La expresión creativa propia en un medio artístico no está en el currículum fundamental: es propuesta del proyecto"
+  },
+  {
+    "id": "HUM-04",
+    "nombre": "Representación gráfica y dibujo",
+    "descripcion": "Bosqueja a mano alzada y con herramientas digitales sencillas objetos, espacios y escenas para comunicar una idea. Aplica proporción, línea, sombreado y perspectiva básica (uno y dos puntos de fuga) para dar volumen a sus dibujos, y elabora varias versiones de una misma idea antes de elegir una. Observa referencias reales y explica con un dibujo, de forma que otra persona lo entienda, cómo es o cómo funciona algo.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "S26DI0002",
+      "C26DI0005"
+    ],
+    "carreras": [
+      "LDI"
+    ],
+    "fuente": "Preparación universitaria para Diseño; sin base MCCEMS (propuesta del proyecto), ligada a competencias disciplinares LDI26: S26DI0002, C26DI0005"
+  },
+  {
+    "id": "HUM-05",
+    "nombre": "Composición visual y teoría del color",
+    "descripcion": "Organiza los elementos de una imagen o un cartel con criterios de jerarquía, contraste, alineación, equilibrio y retícula, de modo que el mensaje se lea con claridad. Distingue colores primarios, secundarios y complementarios, arma armonías y paletas, y explica el efecto de cada combinación. Elige y combina tipografías de manera básica según el propósito y el público, y justifica por escrito sus decisiones visuales a partir de ejemplos que analiza.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "HUM-03",
+      "HUM-04"
+    ],
+    "competencias_tec": [
+      "S26DI0009",
+      "S26DI0002"
+    ],
+    "carreras": [
+      "LDI"
+    ],
+    "fuente": "Preparación universitaria para Diseño; sin base MCCEMS (propuesta del proyecto), ligada a competencias disciplinares LDI26: S26DI0009, S26DI0002. El MCCEMS solo trae análisis crítico del arte y categorías estéticas (Pensamiento Filosófico y Humanidades III, propósito 3), que sustenta HUM-03 y no la práctica de composición y color"
+  },
+  {
+    "id": "ING-01",
+    "nombre": "Inglés cotidiano (A1–A2)",
+    "descripcion": "Se comunica en inglés en situaciones cotidianas sencillas: presentarse, describir rutinas, pedir información y expresar gustos. Comprende frases y textos breves de uso común y escribe mensajes cortos con vocabulario y tiempos verbales básicos.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0604"
+    ],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Inglés I (A1), II (A1+), III (A2) y IV (A2+), semestres 1º a 4º"
+  },
+  {
+    "id": "ING-02",
+    "nombre": "Inglés intermedio: lectura y escucha (B1)",
+    "descripcion": "Comprende ideas principales de textos y audios claros sobre temas conocidos, como artículos divulgativos y documentación técnica sencilla, y participa en conversaciones con narración, opinión y planes. Redacta textos coherentes sobre temas familiares.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "ING-01"
+    ],
+    "competencias_tec": [
+      "SEG0603"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Inglés V (5º sem., A2+/B1; propósitos 5-7: lectura de textos breves, redacción funcional, interacción oral)"
+  },
+  {
+    "id": "ING-03",
+    "nombre": "Inglés académico y profesional (B1+/B2)",
+    "descripcion": "Lee textos académicos y especializados, extrae argumentos y datos, escribe resúmenes y correos formales, y presenta ideas en inglés con fluidez suficiente para cursos universitarios o intercambios. Reconoce vocabulario de su área y usa diccionarios y traductores con criterio.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "ING-02"
+    ],
+    "competencias_tec": [
+      "SEG0603",
+      "SEG0601"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Sin base MCCEMS: el currículum fundamental de Inglés termina en A2+/B1 (Inglés V); B1+/B2 es propuesta del proyecto como preparación universitaria"
+  },
+  {
+    "id": "MAT-01",
+    "nombre": "Aritmética y proporcionalidad",
+    "descripcion": "Opera con números enteros, fracciones y decimales, y aplica razones, proporciones y porcentajes para resolver situaciones cotidianas como descuentos, escalas o mezclas. Estima resultados, usa leyes de los exponentes y elige unidades de medida adecuadas para comparar cantidades. Es la base numérica de casi todo el resto del área matemática.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [],
+    "carreras": [],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático I (1er sem., propósitos 3-7: enteros, fracciones, proporción y porcentaje, potencias y radicales, operaciones combinadas); EXANI-II Pensamiento matemático (razones, porcentaje, exponentes)"
+  },
+  {
+    "id": "MAT-02",
+    "nombre": "Álgebra básica",
+    "descripcion": "Traduce problemas a expresiones algebraicas, simplifica polinomios, despeja incógnitas y resuelve ecuaciones e inecuaciones lineales. Reconoce patrones y los generaliza con variables. Interpreta el significado de una solución dentro del contexto del problema y verifica si es razonable.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [
+      "MAT-01"
+    ],
+    "competencias_tec": [
+      "C26TC0001"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático II (2º sem., propósitos 1-6: lenguaje algebraico, polinomios, productos notables, factorización, ecuaciones) y III (3er sem., propósitos 1-2: ecuaciones lineales); EXANI-II Pensamiento matemático (polinomios, simplificación, inecuaciones lineales)"
+  },
+  {
+    "id": "MAT-03",
+    "nombre": "Geometría y medición",
+    "descripcion": "Calcula perímetros, áreas y volúmenes de figuras y cuerpos comunes, y aprovecha propiedades como la semejanza, la congruencia y la simetría para razonar sobre formas. Usa instrumentos y escalas para medir y representar objetos. Visualiza relaciones espaciales, una habilidad útil para dibujar, diseñar y construir modelos.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "MAT-01"
+    ],
+    "competencias_tec": [
+      "S26DI0001"
+    ],
+    "carreras": [
+      "LDI",
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático I (propósito 6: medición, unidades) y III (3er sem., propósito 6: geometría plana, Pitágoras, congruencia y semejanza); EXANI-II Pensamiento matemático (área, ejes de simetría). Volúmenes de cuerpos: sin propósito explícito, propuesta del proyecto"
+  },
+  {
+    "id": "MAT-04",
+    "nombre": "Ecuaciones cuadráticas y sistemas de ecuaciones",
+    "descripcion": "Resuelve ecuaciones de segundo grado por factorización, completando cuadrados o con fórmula general, y plantea sistemas de ecuaciones lineales con dos o tres incógnitas. Modela situaciones de variación y optimización sencilla, y comprueba soluciones algebraica y gráficamente.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "MAT-02"
+    ],
+    "competencias_tec": [
+      "C26TC0001"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático III (3er sem., propósitos 3-4: sistemas de ecuaciones lineales y ecuaciones cuadráticas); EXANI-II Pensamiento matemático (sistemas con dos y tres incógnitas, ecuaciones de segundo grado)"
+  },
+  {
+    "id": "MAT-05",
+    "nombre": "Funciones y gráficas",
+    "descripcion": "Describe relaciones entre variables mediante tablas, expresiones y gráficas, e identifica el comportamiento de funciones lineales, cuadráticas y exponenciales. Interpreta pendiente, intersecciones y crecimiento, y elige el tipo de función que mejor modela un fenómeno observado.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "MAT-02"
+    ],
+    "competencias_tec": [
+      "S26TC0001",
+      "S26DI0001"
+    ],
+    "carreras": [
+      "ITC",
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático III (propósito 2: ecuación de la recta), IV (4º sem., propósitos 3-5: gráficas de polinomios, recta, parábola) y V (5º sem., propósitos 3 y 5: funciones de variable real, logarítmicas y trigonométricas); EXANI-II Pensamiento matemático (funciones cuadráticas, variación lineal, representación gráfica)"
+  },
+  {
+    "id": "MAT-06",
+    "nombre": "Trigonometría",
+    "descripcion": "Aplica razones trigonométricas y sus relaciones para calcular distancias, ángulos y alturas inaccesibles, y representa fenómenos periódicos sencillos. Resuelve triángulos rectángulos y oblicuos y conecta la trigonometría con la geometría analítica y con aplicaciones en gráficos y mecánica.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [
+      "MAT-03",
+      "MAT-04"
+    ],
+    "competencias_tec": [
+      "S26TC0001"
+    ],
+    "carreras": [
+      "ITC",
+      "LDI"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático IV (4º sem., propósito 2: razones trigonométricas e identidades); EXANI-II Pensamiento matemático (razones y relaciones trigonométricas)"
+  },
+  {
+    "id": "MAT-07",
+    "nombre": "Estadística descriptiva y probabilidad",
+    "descripcion": "Organiza datos en tablas y gráficos, calcula medidas de tendencia central, posición y dispersión, y calcula probabilidades de eventos simples. Interpreta con criterio estadísticas de noticias, encuestas o estudios, distingue correlación de causalidad y detecta presentaciones engañosas de la información.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "MAT-01"
+    ],
+    "competencias_tec": [
+      "C26TI0001",
+      "C26SO0001"
+    ],
+    "carreras": [
+      "ITC",
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático VI (6º sem., propósitos 2 y 4-8: simulación, técnicas de conteo, probabilidad condicionada, gráficas, correlación, muestreo, distribución normal, medidas de tendencia central y dispersión); EXANI-II Pensamiento matemático (media, desviación estándar, frecuencias, probabilidad clásica, cuartiles)"
+  },
+  {
+    "id": "MAT-08",
+    "nombre": "Cálculo diferencial introductorio",
+    "descripcion": "Comprende la idea de límite y de razón de cambio instantánea, calcula derivadas de funciones polinomiales y trigonométricas simples y las usa para analizar máximos, mínimos y rapidez de variación. Prepara para cursos universitarios de ingeniería, ciencia de datos y economía.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "MAT-05",
+      "MAT-06"
+    ],
+    "competencias_tec": [
+      "S26TC0001",
+      "C26TI0001"
+    ],
+    "carreras": [
+      "ITC"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Pensamiento Matemático V (5º sem., propósitos 4, 6-8: límite, derivada, optimización, integral como inversa de la derivada)"
+  },
+  {
+    "id": "MAT-09",
+    "nombre": "Geometría del espacio y visualización 3D",
+    "descripcion": "Reconoce prismas, pirámides, cilindros, conos y esferas, calcula sus áreas y volúmenes y los imagina desde distintos puntos de vista. Dibuja las vistas ortogonales (frente, planta y lado) de un objeto sencillo y, a la inversa, reconstruye el objeto a partir de ellas. Usa escalas para ampliar o reducir planos y maquetas, y representa cuerpos con proyecciones simples, como la isométrica.",
+    "tipo": "académica",
+    "nivel": 3,
+    "prerrequisitos": [
+      "MAT-03"
+    ],
+    "competencias_tec": [
+      "S26DI0001"
+    ],
+    "carreras": [
+      "LDI"
+    ],
+    "fuente": "Preparación universitaria para Diseño; sin base MCCEMS completa (propuesta del proyecto), ligada a competencias disciplinares LDI26: S26DI0001. Apoyo parcial: Pensamiento Matemático III (3er sem.) integra la geometría plana para introducir representaciones visuales que fomentan la abstracción espacial; el MCCEMS no incluye cuerpos geométricos, vistas ortogonales ni escalas"
+  },
+  {
+    "id": "PEN-01",
+    "nombre": "Evaluación crítica de información y argumentos",
+    "descripcion": "Contrasta fuentes, detecta sesgos e inconsistencias, pide evidencia y juzga la solidez de una afirmación antes de aceptarla. Revisa también sus propios supuestos y cambia de postura cuando los datos lo justifican.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "AUT-01"
+    ],
+    "competencias_tec": [
+      "SEG0503"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Pensamiento Crítico) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "PEN-02",
+    "nombre": "Solución de problemas y pensamiento sistémico",
+    "descripcion": "Define un problema, identifica sus partes, actores y relaciones, genera alternativas, las evalúa con criterios explícitos y decide. Anticipa efectos secundarios y aprende del resultado para mejorar el siguiente intento. Comunica su razonamiento para que el equipo lo revise y lo mejore.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "PEN-01"
+    ],
+    "competencias_tec": [
+      "SEG0501",
+      "SEG0502"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Pensamiento Crítico) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "RES-01",
+    "nombre": "Responsabilidad personal e integridad",
+    "descripcion": "Cumple sus compromisos, reconoce sus errores y asume las consecuencias de sus decisiones. Actúa con honestidad académica y respeta las normas y acuerdos de convivencia. Gestiona su dinero, su tiempo y sus compromisos de forma responsable y mantiene la coherencia entre lo que dice y lo que hace en situaciones escolares y personales.",
+    "tipo": "blanda",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0403"
+    ],
+    "carreras": [
+      "ITC",
+      "LED",
+      "LDI"
+    ],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Responsabilidad Personal y Social) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "RES-02",
+    "nombre": "Compromiso social y respeto a la diversidad",
+    "descripcion": "Reconoce y respeta la diversidad cultural, de género y de capacidades, empatiza con situaciones de desigualdad y participa en acciones que mejoran su comunidad. Identifica problemas del entorno y propone acciones colectivas viables.",
+    "tipo": "blanda",
+    "nivel": 2,
+    "prerrequisitos": [
+      "RES-01"
+    ],
+    "competencias_tec": [
+      "SEG0404",
+      "SEG0301"
+    ],
+    "carreras": [],
+    "fuente": "Competencias Formativas para la Vida PrepaTec (Responsabilidad Personal y Social) [solo nombre; definición no obtenida]; SEG Tec"
+  },
+  {
+    "id": "SOC-01",
+    "nombre": "Análisis histórico",
+    "descripcion": "Ubica procesos históricos de México y el mundo en el tiempo y el espacio, explica causas y consecuencias y contrasta fuentes e interpretaciones. Reconoce que el pasado se reconstruye con evidencia y que distintos grupos lo narran de forma diferente.",
+    "tipo": "académica",
+    "nivel": 2,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0301"
+    ],
+    "carreras": [
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Conciencia Histórica I (4º sem., propósitos 1-4), II (5º sem.) y III (6º sem., propósitos 1-4: fuentes, evidencias, interpretaciones). Historia de México y del mundo por periodos no es contenido fundamental explícito: propuesta del proyecto"
+  },
+  {
+    "id": "SOC-02",
+    "nombre": "Economía y sociedad",
+    "descripcion": "Explica cómo funcionan mercados, empleo, ingreso y desigualdad, identifica problemas sociales y sus causas estructurales y usa indicadores sencillos para describirlos y proponer hipótesis explicativas. Compara explicaciones de distintas corrientes de pensamiento y reconoce que la economía influye en las decisiones cotidianas de familias, empresas y gobiernos, con ejemplos de su comunidad.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0501",
+      "S26SO0001"
+    ],
+    "carreras": [
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Ciencias Sociales II (2º sem., propósitos 1 y 3: necesidades y satisfactores, producción, factores y distribución desigual). Mercados, empleo e indicadores: propuesta del proyecto"
+  },
+  {
+    "id": "SOC-03",
+    "nombre": "Instituciones, derechos y ciudadanía",
+    "descripcion": "Describe la organización del Estado mexicano, los derechos humanos y los mecanismos de participación ciudadana, y analiza casos concretos de conflicto o injusticia identificando normas aplicables y vías de solución pacífica. Reconoce sus propios derechos y obligaciones como persona joven.",
+    "tipo": "académica",
+    "nivel": 1,
+    "prerrequisitos": [],
+    "competencias_tec": [
+      "SEG0404"
+    ],
+    "carreras": [
+      "LED"
+    ],
+    "fuente": "MCCEMS (Modelo Educativo 2025, SEP; programas de estudio en dgb.sep.gob.mx) Ciencias Sociales I (1er sem., propósitos 1-4: Estado, ciudadanía, normas, diversidad y democracia) y Ciencias Sociales III (4º sem., propósito 1: políticas públicas y desigualdades)"
+  }
+]

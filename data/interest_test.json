@@ -1,0 +1,212 @@
+{
+  "nombre": "O*NET Mini Interest Profiler (Mini-IP)",
+  "fuente": "https://onetinterestprofiler.org/es/ (Mi Próximo Paso, versión en español; textos tomados del cliente web oficial). Referencia: https://services.onetcenter.org/reference/mpp/ip/ip_questions_30",
+  "licencia": "CC BY-ND 4.0 (copiar y redistribuir sin modificar, acreditando a las O*NET Career Exploration Tools como fuente original y enlazando la licencia: https://www.onetcenter.org/license_tools.html); alternativa: O*NET Tools Developer License",
+  "atribucion": "This page includes information from the O*NET Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY-ND 4.0 license. O*NET® is a trademark of USDOL/ETA.",
+  "escala": {
+    "valores": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "etiquetas": [
+      "Me disgusta mucho",
+      "Me disgusta",
+      "No estoy seguro",
+      "Me gusta",
+      "Me gusta mucho"
+    ],
+    "etiquetas_en": [
+      "Strongly Dislike",
+      "Dislike",
+      "Unsure",
+      "Like",
+      "Strongly Like"
+    ]
+  },
+  "puntuacion": "Cada reactivo se responde de 1 (Me disgusta mucho) a 5 (Me gusta mucho). Puntaje por área RIASEC = suma de sus 5 reactivos (rango 5-25). El servicio oficial recibe las respuestas como cadena de dígitos 1-5 en orden de índice. Regla de suma por área: pendiente de verificar contra la documentación oficial del Mini-IP.",
+  "reactivos": [
+    {
+      "id": "R01",
+      "area": "R",
+      "texto_es": "Construir gabinetes para cocinas",
+      "texto_en": "Build kitchen cabinets"
+    },
+    {
+      "id": "R02",
+      "area": "I",
+      "texto_es": "Elaborar nueva medicina",
+      "texto_en": "Develop a new medicine"
+    },
+    {
+      "id": "R03",
+      "area": "A",
+      "texto_es": "Escribir libros u obras de teatro",
+      "texto_en": "Write books or plays"
+    },
+    {
+      "id": "R04",
+      "area": "S",
+      "texto_es": "Ayudar a personas con problemas personales o emocionales",
+      "texto_en": "Help people with personal or emotional problems"
+    },
+    {
+      "id": "R05",
+      "area": "E",
+      "texto_es": "Administrar un departamento en una compañía grande",
+      "texto_en": "Manage a department within a large company"
+    },
+    {
+      "id": "R06",
+      "area": "C",
+      "texto_es": "Instala software en las computadoras en una gran red",
+      "texto_en": "Install software across computers on a large network"
+    },
+    {
+      "id": "R07",
+      "area": "R",
+      "texto_es": "Reparar electrodomésticos",
+      "texto_en": "Repair household appliances"
+    },
+    {
+      "id": "R08",
+      "area": "I",
+      "texto_es": "Estudiar maneras para reducir la contaminación del agua",
+      "texto_en": "Study ways to reduce water pollution"
+    },
+    {
+      "id": "R09",
+      "area": "A",
+      "texto_es": "Componer y hacer arreglos musicales",
+      "texto_en": "Compose or arrange music"
+    },
+    {
+      "id": "R10",
+      "area": "S",
+      "texto_es": "Orientar a las personas sobre carreras",
+      "texto_en": "Give career guidance to people"
+    },
+    {
+      "id": "R11",
+      "area": "E",
+      "texto_es": "Comenzar su propio negocio",
+      "texto_en": "Start your own business"
+    },
+    {
+      "id": "R12",
+      "area": "C",
+      "texto_es": "Operar una calculadora",
+      "texto_en": "Operate a calculator"
+    },
+    {
+      "id": "R13",
+      "area": "R",
+      "texto_es": "Ensamblar partes electrónicas",
+      "texto_en": "Assemble electronic parts"
+    },
+    {
+      "id": "R14",
+      "area": "I",
+      "texto_es": "Realizar experimentos químicos",
+      "texto_en": "Conduct chemical experiments"
+    },
+    {
+      "id": "R15",
+      "area": "A",
+      "texto_es": "Crear efectos especiales para películas",
+      "texto_en": "Create special effects for movies"
+    },
+    {
+      "id": "R16",
+      "area": "S",
+      "texto_es": "Realizar terapia de rehabilitación",
+      "texto_en": "Perform rehabilitation therapy"
+    },
+    {
+      "id": "R17",
+      "area": "E",
+      "texto_es": "Negociar contratos comerciales",
+      "texto_en": "Negotiate business contracts"
+    },
+    {
+      "id": "R18",
+      "area": "C",
+      "texto_es": "Mantener registros de envíos y recepción",
+      "texto_en": "Keep shipping and receiving records"
+    },
+    {
+      "id": "R19",
+      "area": "R",
+      "texto_es": "Manejar un camión para entregar paquetes a oficinas y hogares",
+      "texto_en": "Drive a truck to deliver packages to offices and homes"
+    },
+    {
+      "id": "R20",
+      "area": "I",
+      "texto_es": "Examinar muestras de sangre con el uso de un microscopio",
+      "texto_en": "Examine blood samples using a microscope"
+    },
+    {
+      "id": "R21",
+      "area": "A",
+      "texto_es": "Pintar escenografías para obras de teatro",
+      "texto_en": "Paint sets for plays"
+    },
+    {
+      "id": "R22",
+      "area": "S",
+      "texto_es": "Hacer trabajo voluntario en organizaciones sin fines de lucro",
+      "texto_en": "Do volunteer work at a non-profit organization"
+    },
+    {
+      "id": "R23",
+      "area": "E",
+      "texto_es": "Comercializar una nueva línea de ropa",
+      "texto_en": "Market a new line of clothing"
+    },
+    {
+      "id": "R24",
+      "area": "C",
+      "texto_es": "Identificar el inventario de suministros con una computadora de mano",
+      "texto_en": "Inventory supplies using a hand-held computer"
+    },
+    {
+      "id": "R25",
+      "area": "R",
+      "texto_es": "Probar la calidad de las partes antes de un envío",
+      "texto_en": "Test the quality of parts before shipment"
+    },
+    {
+      "id": "R26",
+      "area": "I",
+      "texto_es": "Desarrollar una mejor manera de predecir el estado del tiempo o clima",
+      "texto_en": "Develop a way to better predict the weather"
+    },
+    {
+      "id": "R27",
+      "area": "A",
+      "texto_es": "Escribir libretos para películas o programas de televisión",
+      "texto_en": "Write scripts for movies or television shows"
+    },
+    {
+      "id": "R28",
+      "area": "S",
+      "texto_es": "Enseñar una clase de high school",
+      "texto_en": "Teach a high-school class"
+    },
+    {
+      "id": "R29",
+      "area": "E",
+      "texto_es": "Vender mercancía en una tienda por departamentos",
+      "texto_en": "Sell merchandise at a department store"
+    },
+    {
+      "id": "R30",
+      "area": "C",
+      "texto_es": "Colocar sellos, separar y repartir correo para una organización",
+      "texto_en": "Stamp, sort, and distribute mail for an organization"
+    }
+  ]
+}
