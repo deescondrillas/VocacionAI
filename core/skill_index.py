@@ -1,4 +1,4 @@
-#  Franco De Escondrillas ft. Claude Code · 2026-12-06
+#  Franco De Escondrillas ft. Claude Code · 2026-12-07
 """Índice vectorial de habilidades en ChromaDB y búsqueda semántica (herramienta buscar_habilidades).
 
 Adaptado de `embeber` y `recuperar` (A01739410_DB_Vectorial.ipynb): mismo modelo con vectores
@@ -7,6 +7,7 @@ Determinista: no usa ningún LLM.
 """
 
 import hashlib
+import json
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -17,6 +18,7 @@ import chromadb
 import numpy as np
 
 import config
+from core.catalog import load_skills
 
 
 @lru_cache(maxsize=1)
@@ -59,7 +61,7 @@ def skill_metadata(node: dict, cat_hash: str) -> dict:
 
 def _missing_index() -> RuntimeError:
     return RuntimeError("El índice de habilidades no existe o está vacío. "
-                        "Ejecuta: python scripts/build_index.py")
+                        "Ejecuta: python -m core.skill_index")
 
 
 def search_skills(query: str, k: int = config.RETRIEVAL_K, tipo: str | None = None,
@@ -106,3 +108,32 @@ def index_is_stale() -> bool:
     except Exception:
         return True
     return not stored or stored[0].get("catalog_hash") != catalog_hash()
+
+
+def build_index() -> int:
+    """Valida el catálogo, reconstruye la colección y devuelve cuántos nodos guardó."""
+    from core.validate_catalog import _raw_nodes, check_skills, tec_codes
+
+    comp = json.loads(config.TEC_COMPETENCIES_FILE.read_text(encoding="utf-8"))
+    errors = check_skills(_raw_nodes(), tec_codes(comp))
+    if errors:
+        raise ValueError("El catálogo no es válido: " + "; ".join(errors))
+
+    skills = load_skills()
+    cat_hash = catalog_hash()
+    ids = list(skills)
+    docs = [skill_document(skills[i]) for i in ids]
+
+    client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    try:
+        client.delete_collection(config.CHROMA_COLLECTION)
+    except Exception:
+        pass  # la colección aún no existía
+    col = client.create_collection(config.CHROMA_COLLECTION, metadata={"hnsw:space": "cosine"})
+    col.upsert(ids=ids, documents=docs, embeddings=embed(docs).tolist(),
+               metadatas=[skill_metadata(skills[i], cat_hash) for i in ids])
+    return col.count()
+
+
+if __name__ == "__main__":
+    print(f"Índice construido: {build_index()} nodos")

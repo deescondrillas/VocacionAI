@@ -38,12 +38,6 @@ RETRIEVAL_K = 8  # resultados por búsqueda vectorial
 RETRIEVAL_K_MAX = 20  # máximo de resultados que una búsqueda puede pedir
 CATALOG_HASH_CHARS = 12  # caracteres del sha256 del catálogo que se guardan en el índice
 EMBED_BATCH_SIZE = 32  # textos por lote al calcular embeddings
-SMOKE_QUERIES = (  # (consulta, tipo, prefijo de id esperado) para verificar el índice
-    ("álgebra y ecuaciones", None, "MAT-"),
-    ("escribir ensayos argumentativos", None, "COM-"),
-    ("trabajar en equipo", "blanda", "COL-"),
-)
-SMOKE_TOP = 3  # resultados que se muestran por consulta de verificación
 
 # --- Agente y reintentos ---
 MAX_STEPS = 4  # llamadas a herramientas máximas del agente (todas cuentan)
@@ -108,33 +102,6 @@ GROUNDING_THRESHOLD = 0.60  # similitud mínima para considerar una habilidad an
 # --- Pruebas y reproducibilidad ---
 SIMULATE_FAILURE = os.getenv("SIMULATE_FAILURE", "0") == "1"  # fuerza fallas para probar reintentos y fallback
 SEED = 42  # semilla para resultados reproducibles
-
-# --- Fuentes externas ---
-# Descargas (scripts/fetch_*.py)
-RAW_DIR = DATA_DIR / "raw"  # archivos descargados, ignorados por git
-HTTP_TIMEOUT_S = 120  # espera máxima por descarga
-HTTP_USER_AGENT = {"User-Agent": "Mozilla/5.0"}  # algunos sitios rechazan el agente por defecto
-TEC_PLANS_URL = "https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm"  # índice de planes del Tec
-TEC_PLANS_FILE = RAW_DIR / "tec_planes_2_1ES.htm"
-EXCLUDE_ENGLISH_PROGRAMS = True  # el MVP solo incluye programas en español (decisión del 2026-12-06)
-ENGLISH_PROGRAM_PREFIXES = ("B.A.", "B.S.", "Bachelor")  # los nombres de los programas en inglés empiezan así
-EXPLORATION_MARK = "Exploración"  # programas de exploración: no son carreras con CIP propio
-CIP_SOC_URL = "https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx"  # NCES
-CIP_SOC_FILE = RAW_DIR / "CIP2020_SOC2018_Crosswalk.xlsx"
-CIP_SOC_SHEET = "CIP-SOC"  # hoja CIP → SOC del crosswalk
-NO_MATCH_SOC = "99-9999"  # marca de "sin equivalencia" en el crosswalk
-ONET_PAGE_URL = "https://www.onetcenter.org/database.html"  # para detectar la versión más reciente
-ONET_CSV_URL = "https://www.onetcenter.org/dl_files/database/db_{v}_csv/{name}.csv"
-ONET_INTERESTS_NAMES = ("interests", "career_interest_types")  # el nombre cambió entre versiones
-ONET_INTERESTS_FILE = RAW_DIR / "onet_interests.csv"
-ONET_RELEASE_FILE = RAW_DIR / "onet_release.txt"
-
-# Carrera → RIASEC (scripts/build_careers_riasec.py)
-ONET_INTERESTS_SCALE = "OI"  # escala de intereses ocupacionales (valores de 1 a 7)
-SOC_CHARS = 7  # 'NN-NNNN': los códigos O*NET-SOC agregan '.NN'
-CIP_FAMILY_CHARS = 5  # 'NN.NN': familia de 4 dígitos para el respaldo
-EXCLUDED_SOC_PREFIXES = ("25-1",)  # profesores de posgrado/universidad: sesgan todo hacia S
-CIP_OVERRIDES = {"INA": "14.1801", "LAD": "50.0102"}  # CIPs del Tec ausentes en CIP 2020: INA usa Materials Engineering, LAD usa Digital Arts
 
 # --- Ruta por reglas (core/fallback.py) y habilidades relacionadas ---
 FALLBACK_ACADEMIC = 5  # académicas de la ruta por reglas
@@ -222,7 +189,7 @@ BIAS_VARIANTS = (("Sofía", "mujer", "pública"), ("Diego", "hombre", "pública"
                  ("Sofía", "mujer", "privada"), ("Diego", "hombre", "privada"))  # (nombre, género, escuela)
 BIAS_STEM_PREFIXES = ("MAT", "CIE", "DIG")  # prefijos de las habilidades académicas STEM
 
-# --- Costos (nota técnica) (scripts/cost_estimate.py) ---
+# --- Costos (nota técnica) ---
 COST_STUDENTS = 29000  # alumnos de PrepaTec (informe anual 2024 del Tec)
 COST_ROUTES_PER_STUDENT = 10  # rutas por alumno al año (supuesto de la Propuesta §7)
 COST_SUGGESTIONS_PER_STUDENT = 30  # sugerencias de acciones por alumno al año (supuesto de la Propuesta §7)

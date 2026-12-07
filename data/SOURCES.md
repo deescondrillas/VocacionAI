@@ -1,7 +1,7 @@
-<!-- v0.1.0 | 2026-12-06 | Franco De Escondrillas Vázquez -->
+<!-- v0.2.0 | 2026-12-07 | Franco De Escondrillas Vázquez -->
 # Fuentes y licencias de los datos
 
-Ningún conjunto contiene datos de alumnos reales. Los archivos descargados se guardan en `data/raw/` (ignorado por git) y se regeneran con `scripts/`.
+Ningún conjunto contiene datos de alumnos reales. Los archivos de `data/` se versionan ya generados; las descargas originales (`data/raw/`) no se incluyen.
 
 ### Test de intereses (`data/interest_test.json`)
 O*NET Mini Interest Profiler (30 reactivos, versión en español de Mi Próximo Paso). Los textos en español y la escala se tomaron **sin modificar** del cliente web oficial https://onetinterestprofiler.org/es/ (referencia: https://services.onetcenter.org/reference/mpp/ip/ip_questions_30). Licencia CC BY-ND 4.0 (https://www.onetcenter.org/license_tools.html): no se modifica el texto, incluso donde suena raro (reactivos 6 y 28).
@@ -9,10 +9,10 @@ Atribución: "This page includes information from the O*NET Career Exploration T
 Puntuación: suma de los 5 reactivos de cada área (de 5 a 25). Es una decisión del proyecto, porque no se encontró una regla oficial publicada para el Mini-IP. El recomendador compara perfiles con similitud coseno, así que solo importa la forma relativa del perfil.
 
 ### Carreras del Tec (`data/careers.csv`)
-44 programas de licenciatura en español (sin los 7 programas de "Exploración" ni los 15 programas en inglés "B.A./B.S./Bachelor", fuera del alcance del MVP; ver `EXCLUDE_ENGLISH_PROGRAMS` en `config.py`) tomados del índice de planes de estudio del Tec (https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm, actualizado el 2025-08-20). El código CIP 2020 es el que publica el Tec en ese índice. Información pública, citada. Se regenera con `scripts/fetch_tec_careers.py`.
+44 programas de licenciatura en español (sin los 7 programas de "Exploración" ni los 15 programas en inglés "B.A./B.S./Bachelor", fuera del alcance del MVP) tomados del índice de planes de estudio del Tec (https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm, actualizado el 2025-08-20). El código CIP 2020 es el que publica el Tec en ese índice. Información pública, citada.
 
 ### Carrera → RIASEC (`data/careers_riasec.csv`)
-Vector RIASEC (escala de 1 a 7) promedio de las ocupaciones O*NET ligadas a cada CIP, con el crosswalk CIP 2020 → SOC 2018 de NCES (https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx) y el archivo de intereses (escala OI) de O*NET 31.0 (https://www.onetcenter.org/database.html). Licencia CC BY 4.0; atribución a USDOL/ETA. Se excluyen los profesores postsecundarios (SOC 25-1), porque sesgan todo hacia S. Si un CIP no tiene ocupaciones se usa la familia de 4 dígitos; si tampoco, la carrera queda sin vector. INA usa un CIP propio del proyecto (14.1801), porque el 14.3101 del Tec no existe en CIP 2020, y LAD usa 50.0102 (Digital Arts), porque su 50.9999 del Tec no tiene ocupaciones ligadas; la columna `cip_usado` muestra el CIP aplicado. Se regenera con `scripts/fetch_onet.py` y `scripts/build_careers_riasec.py`.
+Vector RIASEC (escala de 1 a 7) promedio de las ocupaciones O*NET ligadas a cada CIP, con el crosswalk CIP 2020 → SOC 2018 de NCES (https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx) y el archivo de intereses (escala OI) de O*NET 31.0 (https://www.onetcenter.org/database.html). Licencia CC BY 4.0; atribución a USDOL/ETA. Se excluyen los profesores postsecundarios (SOC 25-1), porque sesgan todo hacia S. Si un CIP no tiene ocupaciones se usa la familia de 4 dígitos; si tampoco, la carrera queda sin vector. INA usa un CIP propio del proyecto (14.1801), porque el 14.3101 del Tec no existe en CIP 2020, y LAD usa 50.0102 (Digital Arts), porque su 50.9999 del Tec no tiene ocupaciones ligadas; la columna `cip_usado` muestra el CIP aplicado.
 
 ### Competencias del Tec (`data/tec_competencies.json`)
 **Transversales:** 7 competencias y 20 subcompetencias (SEG0100–SEG0702), con niveles A, B y C, tomadas de `DB_CompetenciasTransversales.pdf`, Anexos 1 y 2 (versión aprobada el 10 de enero de 2019).

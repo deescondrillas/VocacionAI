@@ -1,4 +1,4 @@
-<!-- v1.2.0 | 2026-12-07 | Franco De Escondrillas Vázquez -->
+<!-- v1.3.0 | 2026-12-07 | Franco De Escondrillas Vázquez -->
 # VocacionAI
 
 Un agente de IA generativa local que convierte el resultado de un test vocacional en una ruta de habilidades para explorar carreras antes de entrar a la universidad.
@@ -7,24 +7,30 @@ El alumno contesta 30 preguntas (o empieza con un perfil muestra), recibe una li
 
 ## Cómo correrlo
 
-Requisitos: Python 3.12, [Ollama](https://ollama.com), internet la primera vez y unos 10 GB libres entre dependencias y `qwen2.5:7b`. La primera instalación con `pip` tarda alrededor de 1 minuto, y `build_index.py` descarga unos 470 MB del modelo de embeddings la primera vez.
+Requisitos: Python 3.12, [Ollama](https://ollama.com), internet la primera vez y unos 10 GB libres entre dependencias y `qwen2.5:7b`. La primera instalación con `pip` tarda alrededor de 1 minuto, y el primer arranque de la app descarga unos 470 MB del modelo de embeddings y crea el índice en `chroma/`.
 
 ```bash
-python3.12 -m venv .venv && source .venv/bin/activate
+git clone https://github.com/deescondrillas/VocacionAI.git
+cd VocacionAI
+
+python3.12 -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 ollama serve &                       # solo si Ollama no está abierto ya (la app de escritorio lo inicia sola);
                                      # espera unos segundos a que levante antes del pull
 ollama pull qwen2.5:7b               # ~4.7 GB
 
-python scripts/validate_catalog.py   # valida data/ (sale con código 1 si hay errores)
-python scripts/build_index.py        # crea el índice vectorial en chroma/ (descarga el modelo de embeddings)
 streamlit run app/main.py            # abre la URL que imprime Streamlit (por defecto http://localhost:8501)
 ```
 
-Una ruta tarda alrededor de 1 minuto con Apple Silicon o GPU, y más en CPU.
+Ejecuta los comandos desde la raíz del repositorio. Las siguientes veces basta con tener Ollama abierto y correr:
 
-`jupyter`, `matplotlib`, `openpyxl` y `scipy` en `requirements.txt` solo se usan en los notebooks y la evaluación del proyecto completo; la app no los necesita.
+```bash
+source .venv/bin/activate
+streamlit run app/main.py
+```
+
+Una ruta tarda alrededor de 1 minuto con Apple Silicon o GPU, y más en CPU. Para ver la ruta de respaldo por reglas sin usar el modelo: `SIMULATE_FAILURE=1 streamlit run app/main.py`.
 
 ## Cómo se conectan las piezas
 
@@ -50,12 +56,12 @@ Reglas del código: todas las constantes viven en `config.py`; solo `app/` impor
 | --- | --- |
 | `app/` | `main.py`: los cuatro pasos de la interfaz. `texts.py`: textos y el diagrama de bienvenida. |
 | `agent/` | `agent.py` (bucle del agente), `llm.py` (única puerta al modelo), `tools.py`, `schemas.py`, `guardrails.py`, `audit.py` (bitácora sin datos personales). |
-| `core/` | Lógica determinista: test, recomendador, catálogo y grafo de habilidades, lista corta, índice vectorial, ruta de respaldo. |
+| `core/` | Lógica determinista: test, recomendador, catálogo y grafo de habilidades, lista corta, índice vectorial, validación del catálogo, ruta de respaldo. |
 | `data/` | Test de intereses, carreras del Tec, vectores RIASEC, habilidades y competencias. Fuentes y licencias en `data/SOURCES.md`. |
-| `scripts/` | Validar el catálogo y construir el índice. Los `fetch_*` y `build_careers_riasec.py` regeneran `data/` desde las fuentes originales. `demo_agent.py` prueba el agente por consola. |
+| `.streamlit/` | `config.toml`: tema oscuro de la interfaz. |
 
-## Regenerar los datos (opcional)
+## Datos
 
-`data/` ya viene listo. Para reconstruirlo desde las fuentes públicas: `python scripts/fetch_tec_careers.py`, `python scripts/fetch_onet.py` y `python scripts/build_careers_riasec.py`; después, `validate_catalog.py` y `build_index.py`.
+`data/` ya viene listo. Para validarlo tras editarlo: `python -m core.validate_catalog`.
 
 Fuentes de datos y licencias: [data/SOURCES.md](data/SOURCES.md).

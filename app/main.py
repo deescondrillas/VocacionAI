@@ -18,6 +18,7 @@ from app import texts
 from core.catalog import load_skills
 from core.interest_test import load_test, score
 from core.recommender import all_careers, recommend
+from core.skill_index import build_index, index_is_stale
 
 st.set_page_config(page_title="VocacionAI", page_icon="🧭", layout="centered")
 
@@ -39,6 +40,12 @@ def _skills() -> dict:
 @st.cache_data
 def _careers() -> dict[str, str]:
     return dict(all_careers())
+
+
+@st.cache_resource(show_spinner="Preparando el índice de habilidades (la primera vez tarda unos minutos)…")
+def _ensure_index() -> None:
+    if index_is_stale():
+        build_index()
 
 
 def _init() -> None:
@@ -369,6 +376,7 @@ def _route_step() -> None:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 
+_ensure_index()
 _init()
 _stepper()
 {0: _welcome, 1: _test_step, 2: _careers_step, 3: _route_step}[S.step]()

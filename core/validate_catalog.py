@@ -1,4 +1,4 @@
-#  Franco De Escondrillas ft. Claude Code · 2026-12-06
+#  Franco De Escondrillas ft. Claude Code · 2026-12-07
 """Valida todos los archivos de data/. Sale con código 1 si hay algún error.
 
 Adaptado de `validate_corpus` (A01739410_Embeddings.ipynb): conteo mínimo, palabras por
