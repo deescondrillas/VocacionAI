@@ -9,21 +9,50 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import altair as alt
 import pandas as pd
 import streamlit as st
-from streamlit_sortables import sort_items
 
 import config
 from agent.agent import build_route, suggest_actions
 from agent.schemas import CareerChoice, RouteRequest
-from app import texts
+from app.graph import route_graph
 from core.catalog import load_skills
-from core.interest_test import load_test, score
-from core.recommender import all_careers, recommend
+from core.recommender import all_careers, load_test, recommend, score
 from core.skill_index import build_index, index_is_stale
 
 st.set_page_config(page_title="VocacionAI", page_icon="🧭", layout="centered")
 
 S = st.session_state
 SATISFIED = ("en_progreso", config.MASTERED_STATE)
+
+# --- Textos de la interfaz ---
+STEPS = ("Inicio", "Test", "Carreras", "Ruta")
+WELCOME_DIAGRAM = '''
+<style>
+html,body{margin:0;padding:0;background:transparent;}
+svg{display:block;width:100%;height:auto;}
+.t{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:8px 12px;color:#F2F2F2;font:14px/1.3 "Source Sans Pro","Source Sans 3",sans-serif;}
+</style>
+<svg viewBox="30 30 740 240" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo: test o perfil muestra, lista de carreras sugeridas, ruta de preparación">
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="40" width="186" height="100" rx="10" stroke="#F2F2F2"/>
+    <rect x="40" y="160" width="186" height="100" rx="10" stroke="#CC6D66"/>
+    <rect x="307" y="40" width="186" height="220" rx="10" stroke="#F2F2F2"/>
+    <rect x="574" y="40" width="186" height="220" rx="10" stroke="#F2F2F2"/>
+    <path d="M226 210 H256 Q266 210 266 200 V160 Q266 150 276 150 H295" stroke="#CC6D66"/>
+    <path d="M226 90 H256 Q266 90 266 100 V140 Q266 150 276 150 H295" stroke="#F2F2F2"/>
+    <path d="M493 150 H562" stroke="#F2F2F2"/>
+    <path d="M307 150 L295 143 V157 Z" stroke="#F2F2F2" fill="#F2F2F2"/>
+    <path d="M574 150 L562 143 V157 Z" stroke="#F2F2F2" fill="#F2F2F2"/>
+  </g>
+  <foreignObject x="40" y="40" width="186" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="t">Hacer test vocacional (30 preguntas)</div></foreignObject>
+  <foreignObject x="40" y="160" width="186" height="100"><div xmlns="http://www.w3.org/1999/xhtml" class="t">Empezar con un perfil muestra</div></foreignObject>
+  <foreignObject x="307" y="40" width="186" height="220"><div xmlns="http://www.w3.org/1999/xhtml" class="t">Lista de carreras sugeridas según los resultados</div></foreignObject>
+  <foreignObject x="574" y="40" width="186" height="220"><div xmlns="http://www.w3.org/1999/xhtml" class="t">Creación de una ruta de preparación para explorar esas carreras</div></foreignObject>
+</svg>
+'''
+RIASEC_NAMES = {"R": "Realista", "I": "Investigador", "A": "Artístico", "S": "Social", "E": "Emprendedor", "C": "Convencional"}
+AI_LABEL = "Sugerencia de IA"
+FALLBACK_INFO = "Ruta generada por reglas (el modelo no respondió)"
+FRIENDLY_ERROR = "Algo salió mal y no pudimos completar la acción. Intenta de nuevo; si sigue fallando, usa el botón Reiniciar arriba a la derecha."
 
 
 # --- Datos en caché ---
@@ -57,10 +86,20 @@ def _init() -> None:
     S.setdefault("outcome", None)
     S.setdefault("ideas", {})
     S.setdefault("selected", None)
+    S.setdefault("notes", {})  # notas libres por habilidad; nunca se envían al LLM
 
 
 def _go(step: int) -> None:
     S.step = step
+
+
+def _new_route() -> None:
+    S.outcome = None  # obliga a generar de nuevo con las carreras y estados vigentes
+    _go(3)
+
+
+def _back_button() -> None:
+    st.button("Volver a selección de carreras", type="primary", width="stretch", on_click=_go, args=(2,))
 
 
 def _reset() -> None:
@@ -68,13 +107,17 @@ def _reset() -> None:
 
 
 def _stepper() -> None:
+    """Un segmento bajo cada etapa: pasadas atenuadas, actual sólida, siguientes vacías; en la última, todo lleno."""
     left, right = st.columns([5, 1], vertical_alignment="center")
     with left:
-        cols = st.columns(len(texts.STEPS))
-        for i, (col, name) in enumerate(zip(cols, texts.STEPS)):
-            mark = f"**{i + 1}. {name}**" if i == S.step else f"{i + 1}. {name}"
-            col.markdown(mark if i <= S.step else f":gray[{mark}]")
-        st.progress((S.step + 1) / len(texts.STEPS))
+        cols = st.columns(len(STEPS))  # columnas iguales: todos los segmentos miden lo mismo
+        for i, (col, name) in enumerate(zip(cols, STEPS)):
+            label = f"{i + 1}\\. {name}"  # punto escapado: si no, Markdown lo vuelve lista numerada
+            mark = f"**{label}**" if i == S.step else label
+            col.markdown(mark if i <= S.step else f":gray[{mark}]", text_alignment="center")
+            fill = "var(--st-primary-color, #CC6D66)" if i <= S.step else "rgba(242,242,242,.15)"
+            dim = ";opacity:.5" if i < S.step else ""
+            col.html(f'<div style="height:6px;border-radius:3px;background:{fill}{dim}"></div>')
     with right:
         st.button("Reiniciar", on_click=_reset, help="Borra tus respuestas y empieza de nuevo")
 
@@ -106,10 +149,10 @@ def _start_sample() -> None:
 def _welcome() -> None:
     st.title("VocacionAI")
     st.write("Una guía para explorar carreras y habilidades a desarrollar antes de entrar a la universidad")
-    st.iframe(texts.WELCOME_DIAGRAM, height=config.UI_DIAGRAM_HEIGHT)
+    st.iframe(WELCOME_DIAGRAM, height=config.UI_DIAGRAM_HEIGHT)
     c1, c2 = st.columns(2)
-    c1.button("Hacer test vocacional", type="primary", width="stretch", on_click=_go, args=(1,))
-    c2.button("Comenzar con perfil ITC", width="stretch", on_click=_start_sample)
+    c1.button("Hacer test vocacional", width="stretch", on_click=_go, args=(1,))
+    c2.button("Comenzar con perfil ITC", type="primary", width="stretch", on_click=_start_sample)
 
 
 def _test_step() -> None:
@@ -151,21 +194,28 @@ def _add() -> None:
     S.add_career = None
 
 
-SORT_STYLE = """
-.sortable-component.vertical {flex-direction: column; flex-wrap: nowrap;}
-.sortable-component.vertical .sortable-container {padding: 0 !important; margin: 0 !important; width: 100%; background: transparent;}
-.sortable-container-header {display: none;}
-.sortable-container-body {background: transparent !important; padding: 0 !important;}
-.sortable-item, .sortable-item:hover {background: #262730 !important; border: 1px solid #4A4B53; border-radius: 8px; color: #F2F2F2 !important;
-    padding: 8px 12px !important; margin: 4px 0 !important; cursor: grab; box-sizing: border-box; position: relative; text-align: left;}
-.sortable-item::after {content: "⠿"; color: #DBD1BD; position: absolute; right: 12px;}
-.sortable-container + .sortable-container {margin-top: 8px !important;}
-.sortable-container + .sortable-container .sortable-container-body {min-height: 44px; position: relative;
-    border: 1px dashed #CC6D66; border-radius: 8px;}
-.sortable-container + .sortable-container .sortable-container-body::before {content: "🗑  Arrastra aquí para quitar";
-    color: #CC6D66; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 14px; pointer-events: none;}
-"""
+def _move(i: int, delta: int) -> None:
+    j = i + delta
+    S.choices[i], S.choices[j] = S.choices[j], S.choices[i]
+
+
+def _remove(i: int) -> None:
+    S.choices.pop(i)
+
+
+def _career_list(names: dict[str, str]) -> None:
+    """Una fila por carrera: nombre, subir, bajar y quitar."""
+    st.html("<style>[class*='st-key-row_'] {padding: 4px 8px 4px 14px;}</style>")
+    last = len(S.choices) - 1
+    for i, c in enumerate(S.choices):
+        with st.container(border=True, horizontal=True, vertical_alignment="center", gap="small", key=f"row_{c['clave']}"):
+            st.markdown(f"{i + 1}. {names[c['clave']]}", width="stretch")
+            st.button(":material/arrow_upward:", key=f"up_{c['clave']}", type="tertiary",
+                      disabled=i == 0, on_click=_move, args=(i, -1))
+            st.button(":material/arrow_downward:", key=f"down_{c['clave']}", type="tertiary",
+                      disabled=i == last, on_click=_move, args=(i, 1))
+            st.button(":red[:material/delete:]", key=f"del_{c['clave']}", type="tertiary",
+                      on_click=_remove, args=(i,))
 
 
 def _careers_step() -> None:
@@ -181,31 +231,23 @@ def _careers_step() -> None:
     names = _careers()
     st.title("Sugerencias según tu perfil")
     df = pd.DataFrame({"Área": list(config.RIASEC), "Puntaje": [getattr(S.profile, a) for a in config.RIASEC]})
-    chart = alt.Chart(df).mark_bar(color=config.UI_ACCENT).encode(
+    chart = alt.Chart(df).mark_bar(color=config.UI_ACCENT, cornerRadiusTopLeft=8, cornerRadiusTopRight=8).encode(
         x=alt.X("Área:N", sort=None, title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y("Puntaje:Q", title=None, scale=alt.Scale(domain=[0, config.ITEMS_PER_AREA * max(config.INTEREST_SCALE)])),
         tooltip=["Área", "Puntaje"]).properties(height=config.UI_PROFILE_CHART_HEIGHT)
     st.altair_chart(chart, width="stretch")
     code = S.profile.code()
-    st.caption(f"Tu código: **{code}** · " + " · ".join(texts.RIASEC_NAMES[a] for a in code))
+    st.caption(f"Tu código: **{code}** · " + " · ".join(RIASEC_NAMES[a] for a in code))
     if S.get("flat"):
         st.info("Tus respuestas salieron parejas; agrega con + las carreras que quieras explorar.")
     st.markdown("**Reordena la lista según tus preferidas**")
-    claves = [c["clave"] for c in S.choices]
-    labels = [f"{i + 1}. {names[k]}" for i, k in enumerate(claves)]
-    boxes = sort_items([{"header": "Tu lista", "items": labels}, {"header": "Quitar", "items": []}],
-                       multi_containers=True, direction="vertical", custom_style=SORT_STYLE, key="sort_" + "-".join(claves))
-    to_clave = dict(zip(labels, claves))
-    new_order = [to_clave[label] for label in boxes[0]["items"] if label in to_clave]
-    if new_order != claves:  # se reordenó o se arrastró alguna al bote
-        S.choices = [{"clave": k} for k in new_order]
-        st.rerun()
+    _career_list(names)
     if len(S.choices) < config.ROUTE_CAREERS_MAX:
-        taken = set(claves)
+        taken = {c["clave"] for c in S.choices}
         with st.popover("+", width="stretch"):
             st.selectbox("Agregar una carrera", [k for k in names if k not in taken], format_func=names.get,
                          index=None, placeholder="Elige una carrera", key="add_career", on_change=_add)
-    st.button("Generar mi ruta", type="primary", width="stretch", disabled=not S.choices, on_click=_go, args=(3,))
+    st.button("Generar mi ruta", type="primary", width="stretch", disabled=not S.choices, on_click=_new_route)
 
 
 # --- Ruta ---
@@ -220,7 +262,7 @@ def _effective_states(route_ids: list[str]) -> dict[str, str]:
         ok = all(pre not in skills or (pre not in in_route and S.chosen.get(pre, "dominada") in SATISFIED)
                  or (pre in in_route and state(pre) in SATISFIED) for pre in skills[sid].get("prerrequisitos", []))
         chosen = S.chosen.get(sid)
-        memo[sid] = (chosen if chosen in SATISFIED else "disponible") if ok else "bloqueada"
+        memo[sid] = (chosen if chosen in SATISFIED else "no_iniciada") if ok else "bloqueada"
         return memo[sid]
 
     return {sid: state(sid) for sid in route_ids}
@@ -233,21 +275,26 @@ def _set_state(sid: str) -> None:
 def _generate() -> None:
     estados = {sid: v for sid, v in S.chosen.items() if v in SATISFIED}
     request = RouteRequest(perfil=S.profile, carreras=[CareerChoice(clave=c["clave"]) for c in S.choices], estados=estados)
-    with st.status("Armando tu ruta...", expanded=True) as status:
+    progress = st.empty()
+    with progress.status("Armando tu ruta...", expanded=True) as status:
         outcome = build_route(request, on_step=lambda ev: st.write(ev["mensaje"]))
-        status.update(label="Ruta lista" if outcome.ruta else "No se pudo armar la ruta",
-                      state="complete" if outcome.ruta else "error")
+        if not outcome.ruta:
+            status.update(label="No se pudo armar la ruta", state="error")
+    if outcome.ruta:
+        progress.empty()  # con la ruta lista, el avance ya no se muestra
     S.outcome = outcome
-    S.route_for = [c["clave"] for c in S.choices]
     S.ideas = {}
     S.selected = None
 
 
 def _ideas(sid: str, carreras: list[str]) -> None:
-    with st.status("Pensando ideas...", expanded=True) as status:
+    progress = st.empty()
+    with progress.status("Pensando ideas...", expanded=True) as status:
         suggestions, info = suggest_actions(sid, carreras, on_step=lambda ev: st.write(ev["mensaje"]))
-        status.update(label="Ideas listas" if suggestions else "No se pudieron generar ideas",
-                      state="complete" if suggestions else "error")
+        if not suggestions:
+            status.update(label="No se pudieron generar ideas", state="error")
+    if suggestions:
+        progress.empty()  # con las ideas listas, el avance ya no se muestra
     S.ideas[sid] = (suggestions, info)
 
 
@@ -262,113 +309,89 @@ def _render_ideas(sid: str) -> None:
             st.markdown(f"**{title}**")
             for a in acts:
                 st.markdown(f"- **{a.titulo}:** {a.detalle}")
-    st.caption(texts.AI_LABEL)
+    st.caption(AI_LABEL)
 
 
-def _layout(ids: list[str], skills: dict) -> dict[str, tuple[float, float]]:
-    """Posición por nodo: x = profundidad de prerrequisitos dentro de la ruta; y centrada por columna según prioridad."""
-    in_route, memo = set(ids), {}
-
-    def depth(sid: str) -> int:
-        if sid not in memo:
-            memo[sid] = 0  # corta ciclos
-            memo[sid] = max((depth(p) + 1 for p in skills[sid].get("prerrequisitos", []) if p in in_route), default=0)
-        return memo[sid]
-
-    columns: dict[int, list[str]] = {}
-    for sid in ids:  # ids ya vienen ordenados por prioridad
-        columns.setdefault(depth(sid), []).append(sid)
-    return {sid: (float(x), k - (len(col) - 1) / 2) for x, col in columns.items() for k, sid in enumerate(col)}
+def _set_note(sid: str) -> None:
+    S.notes[sid] = S[f"note_{sid}"]
 
 
-def _graph(ordered: list, states: dict[str, str], skills: dict) -> alt.Chart:
-    ids = [h.id for h in ordered]
-    pos = _layout(ids, skills)
-    nodes = pd.DataFrame([{"id": h.id, "nombre": skills[h.id]["nombre"], "prioridad": h.prioridad, "x": pos[h.id][0],
-                           "y": pos[h.id][1], "Estado": texts.STATE_LABELS[states[h.id]],
-                           "grosor": config.UI_NODE_STROKE_SELECTED if h.id == S.get("selected") else config.UI_NODE_STROKE} for h in ordered])
-    edges = pd.DataFrame([{"x": pos[p][0], "y": pos[p][1], "x2": pos[sid][0], "y2": pos[sid][1]}
-                          for sid in ids for p in skills[sid].get("prerrequisitos", []) if p in pos],
-                         columns=["x", "y", "x2", "y2"])
-    xs, ys = nodes["x"], nodes["y"]
-    x_scale = alt.Scale(domain=[xs.min() - config.UI_GRAPH_PADDING, xs.max() + config.UI_GRAPH_PADDING])
-    y_scale = alt.Scale(domain=[ys.min() - config.UI_GRAPH_PADDING, ys.max() + config.UI_GRAPH_PADDING], reverse=True)
-    x_enc, y_enc = alt.X("x:Q", axis=None, scale=x_scale), alt.Y("y:Q", axis=None, scale=y_scale)
-    sel = alt.selection_point(name="nodo", fields=["id"], on="click")
-    sel_text = alt.selection_point(name="nodo_txt", fields=["id"], on="click")  # el número tapa el círculo
-    color = alt.Color("Estado:N", scale=alt.Scale(domain=[texts.STATE_LABELS[k] for k in config.UI_STATE_COLORS],
-                                                   range=list(config.UI_STATE_COLORS.values())),
-                      legend=alt.Legend(orient="bottom", direction="horizontal", title=None, labelFontSize=11))
-    lines = alt.Chart(edges).mark_rule(color=config.UI_ACCENT, strokeWidth=1.5, opacity=0.6).encode(
-        x=x_enc, y=y_enc, x2="x2:Q", y2="y2:Q")
-    circles = alt.Chart(nodes).mark_circle(size=config.UI_NODE_SIZE, fill=config.UI_BG, opacity=1).encode(
-        x=x_enc, y=y_enc, stroke=color, strokeWidth=alt.StrokeWidth("grosor:Q", legend=None, scale=None),
-        tooltip=[alt.Tooltip("nombre:N", title="Habilidad")]).add_params(sel)
-    labels = alt.Chart(nodes).mark_text(fontSize=14, fontWeight="bold", color=config.UI_TEXT).encode(
-        x=x_enc, y=y_enc, text="prioridad:Q", tooltip=[alt.Tooltip("nombre:N", title="Habilidad")]).add_params(sel_text)
-    height = max(config.UI_GRAPH_MIN_HEIGHT, config.UI_GRAPH_ROW_HEIGHT * int(nodes.groupby("x").size().max()))
-    return (lines + circles + labels).properties(height=height).configure_view(strokeWidth=0)
+def _careers_menu(claves: list[str]) -> None:
+    """Menú numerado: el botón muestra la primera carrera y al abrirlo aparecen las demás."""
+    names = _careers()
+    first, *rest = [f"{i}. {names[k]}" for i, k in enumerate(claves, 1)]
+    if not rest:
+        st.markdown(first)
+        return
+    with st.popover(first, width="stretch"):
+        for name in rest:
+            st.markdown(name)
+
+
+def _skill_card(by_id: dict, states: dict[str, str], skills: dict) -> None:
+    with st.container(border=True):
+        sid = S.get("selected")
+        if sid is None:
+            st.caption("Haz clic en un nodo para ver la habilidad.")
+            return
+        h, state = by_id[sid], states[sid]
+        st.markdown(f"#### {h.prioridad}. {skills[sid]['nombre']}")
+        if state == "bloqueada":
+            st.markdown("**Bloqueada** · completa antes sus prerrequisitos")
+        else:
+            options = ["no_iniciada", *SATISFIED]
+            st.selectbox("Estado", options, index=options.index(state), format_func=config.UI_STATE_LABELS.get,
+                         key=f"state_{sid}", on_change=_set_state, args=(sid,))
+        st.html("""
+<style>
+div[data-testid="stTextArea"] textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+</style>
+""")
+        st.text_area("Notas", value=S.notes.get(sid, ""), key=f"note_{sid}", on_change=_set_note, args=(sid,),
+                     placeholder="Qué vas a hacer para aprender esta habilidad", height=config.UI_NOTES_HEIGHT)
+        if st.button("Dame ideas", key=f"idea_{sid}"):
+            try:
+                _ideas(sid, h.carreras)
+            except Exception:
+                st.error(FRIENDLY_ERROR)
+        if sid in S.ideas:
+            _render_ideas(sid)
 
 
 def _route_step() -> None:
-    names, skills = _careers(), _skills()
+    skills = _skills()
     st.title("Tu ruta de preparación")
-    st.caption("Carreras: " + ", ".join(names[c["clave"]] for c in S.choices))
-    if S.outcome is None or S.get("route_for") != [c["clave"] for c in S.choices]:
+    _careers_menu([c["clave"] for c in S.choices])
+    if S.outcome is None:
         try:
             _generate()
         except Exception:
-            st.error(texts.FRIENDLY_ERROR)
-            st.button("Volver a mis carreras", on_click=_go, args=(2,))
+            st.error(FRIENDLY_ERROR)
+            _back_button()
             return
     outcome = S.outcome
     if not outcome.ruta:
         st.error("No pudimos armar una ruta esta vez. Intenta de nuevo en un momento.")
-        st.button("Volver a mis carreras", on_click=_go, args=(2,))
+        _back_button()
         return
     if getattr(outcome, "fallback", False):
-        st.caption(texts.FALLBACK_INFO)
+        st.caption(FALLBACK_INFO)
     ordered = sorted(outcome.ruta.habilidades, key=lambda h: h.prioridad)
     by_id = {h.id: h for h in ordered}
     states = _effective_states(list(by_id))
     if S.get("selected") not in by_id:
         S.selected = None
-    graph_col, panel_col = st.columns([3, 2])
-    with graph_col:
-        event = st.altair_chart(_graph(ordered, states, skills), on_select="rerun", selection_mode=["nodo", "nodo_txt"],
-                                key="route_graph", width="stretch")
-    clicked = (event.selection.get("nodo") or event.selection.get("nodo_txt")) if event and event.selection else None
-    if clicked and clicked[0].get("id") in by_id and clicked[0]["id"] != S.get("selected"):
-        S.selected = clicked[0]["id"]
+    clicked = route_graph(ordered, states, skills, S.get("selected"))
+    if clicked in by_id and clicked != S.get("selected"):
+        S.selected = clicked
         st.rerun()
-    with panel_col, st.container(border=True):
-        sid = S.get("selected")
-        if sid is None:
-            st.caption("Haz clic en un nodo para ver la habilidad.")
-        else:
-            h, state = by_id[sid], states[sid]
-            st.subheader(f"{h.prioridad}. {skills[sid]['nombre']}")
-            if state == "bloqueada":
-                st.markdown("**Bloqueada** · completa antes sus prerrequisitos")
-            else:
-                options = ["disponible", *SATISFIED]
-                st.selectbox("Mi estado", options, index=options.index(state), format_func=texts.STATE_LABELS.get,
-                             key=f"state_{sid}", on_change=_set_state, args=(sid,))
-            if st.button("Dame ideas", key=f"idea_{sid}"):
-                try:
-                    _ideas(sid, h.carreras)
-                except Exception:
-                    st.error(texts.FRIENDLY_ERROR)
-            if sid in S.ideas:
-                _render_ideas(sid)
-    regenerate, back = st.columns(2)
-    if regenerate.button("Regenerar con mis estados actuales", type="primary", width="stretch"):
-        try:
-            _generate()
-            st.rerun()
-        except Exception:
-            st.error(texts.FRIENDLY_ERROR)
-    back.button("Volver a mis carreras", width="stretch", on_click=_go, args=(2,))
+    _skill_card(by_id, states, skills)
+    _back_button()
     with st.expander("Cómo se armó esta ruta"):
         rows = [{"paso": e.get("type"), "herramienta": e.get("tool") or "", "argumentos": str(e.get("args") or ""),
                  "resultado": str(e.get("result") or ""), "latencia_s": round(e.get("latency_s") or 0, 2)}

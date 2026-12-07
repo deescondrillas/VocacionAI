@@ -1,9 +1,10 @@
 __pycache__/
 .DS_Store
 results/
-.venv/
-*.local/
-.env
-chroma/
 data/raw/
+*.local/
+chroma/
+.venv/
+eval/
+.env
 CLAUDE.md

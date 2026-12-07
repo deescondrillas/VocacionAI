@@ -1,6 +1,8 @@
-#  Franco De Escondrillas ft. Claude Code · 2026-12-06
-"""Recomendador determinista: coseno entre vectores RIASEC centrados (perfil del alumno vs. carrera)."""
+#  Franco De Escondrillas ft. Claude Code · 2026-12-07
+"""Test de intereses Mini-IP (puntuación RIASEC) y recomendador determinista de carreras
+(coseno entre vectores RIASEC centrados: perfil del alumno vs. carrera)."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -8,12 +10,64 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from config import (CAREER_TOP_LETTERS, CAREERS_FILE, CAREERS_RIASEC_FILE, COMMON_PROFILE_LETTERS,
-                    MIN_SUGGEST_SIMILARITY, N_SUGGESTED_CAREERS_MAX, N_SUGGESTED_CAREERS_MIN,
-                    PILOT_CAREERS, RIASEC, SIMILARITY_DECIMALS)
-from core.interest_test import RiasecProfile
+from config import (CAREER_TOP_LETTERS, CAREERS_FILE, COMMON_PROFILE_LETTERS, FLAT_PROFILE_RANGE, INTEREST_SCALE,
+                    INTEREST_TEST_FILE, ITEMS_PER_AREA, MIN_SUGGEST_SIMILARITY, N_INTEREST_ITEMS,
+                    N_SUGGESTED_CAREERS_MAX, N_SUGGESTED_CAREERS_MIN, PILOT_CAREERS, PROFILE_CODE_LETTERS, RIASEC,
+                    SIMILARITY_DECIMALS)
+
+_SCORE_MIN = ITEMS_PER_AREA * min(INTEREST_SCALE)
+_SCORE_MAX = ITEMS_PER_AREA * max(INTEREST_SCALE)
+
+
+class RiasecProfile(BaseModel):
+    """Puntaje por área RIASEC (suma de sus reactivos)."""
+
+    R: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+    I: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+    A: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+    S: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+    E: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+    C: int = Field(ge=_SCORE_MIN, le=_SCORE_MAX)
+
+    def code(self, n: int = PROFILE_CODE_LETTERS) -> str:
+        """Las n letras con mayor puntaje; el empate se rompe por el orden de RIASEC."""
+        ranked = sorted(RIASEC, key=lambda a: (-getattr(self, a), RIASEC.index(a)))
+        return "".join(ranked[:n])
+
+    def as_vector(self) -> list[float]:
+        """Puntajes en el orden de config.RIASEC."""
+        return [float(getattr(self, a)) for a in RIASEC]
+
+    def is_flat(self) -> bool:
+        """Verdadero si el perfil casi no discrimina entre áreas."""
+        v = self.as_vector()
+        return max(v) - min(v) < FLAT_PROFILE_RANGE
+
+
+def load_test(path: Path = INTEREST_TEST_FILE) -> dict:
+    """Carga data/interest_test.json."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def score(answers: dict[str, int]) -> RiasecProfile:
+    """Suma las respuestas (1 a 5) por área. Lanza ValueError si falta algún reactivo o un valor es inválido."""
+    items = load_test()["reactivos"]
+    ids = {it["id"] for it in items}
+    missing = sorted(ids - set(answers))
+    if missing:
+        raise ValueError(f"Faltan respuestas: {', '.join(missing)} (se esperan {N_INTEREST_ITEMS}).")
+    unknown = sorted(set(answers) - ids)
+    if unknown:
+        raise ValueError(f"Reactivos desconocidos: {', '.join(unknown)}.")
+    bad = sorted(k for k, v in answers.items() if isinstance(v, bool) or v not in INTEREST_SCALE)
+    if bad:
+        raise ValueError(f"Respuestas fuera de la escala {INTEREST_SCALE}: {', '.join(bad)}.")
+    totals = dict.fromkeys(RIASEC, 0)
+    for it in items:
+        totals[it["area"]] += answers[it["id"]]
+    return RiasecProfile(**totals)
 
 
 class CareerMatch(BaseModel):
@@ -42,10 +96,8 @@ def _center(v: np.ndarray) -> np.ndarray:
 
 
 def load_career_vectors() -> pd.DataFrame:
-    """Une careers_riasec.csv con nombre y escuela de careers.csv (una fila por carrera)."""
-    careers = pd.read_csv(CAREERS_FILE, dtype=str)[["clave", "nombre", "escuela"]]
-    riasec = pd.read_csv(CAREERS_RIASEC_FILE, dtype={"clave": str})[["clave", *RIASEC]]
-    return careers.merge(riasec, on="clave", how="left")
+    """Una fila por carrera de careers.csv: clave, nombre, escuela y vector RIASEC (vacío si no tiene)."""
+    return pd.read_csv(CAREERS_FILE, dtype={"clave": str})[["clave", "nombre", "escuela", *RIASEC]]
 
 
 def all_careers() -> list[tuple[str, str]]:
@@ -106,5 +158,5 @@ if __name__ == "__main__":
     print(f"4. Perfil plano: {'OK' if flat.flat_profile and not flat.careers else 'FALLA'}")
     print("5. Un área dominante:")
     for a in RIASEC:
-        prof = mk(**{a: 25}) if False else RiasecProfile(**{x: (25 if x == a else 8) for x in RIASEC})
+        prof = RiasecProfile(**{x: (25 if x == a else 8) for x in RIASEC})
         print(f"   {a}:", [(m.clave, m.similitud) for m in recommend(prof).careers])

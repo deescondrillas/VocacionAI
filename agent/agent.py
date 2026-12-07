@@ -19,11 +19,10 @@ from agent import audit, guardrails
 from agent.llm import generate
 from agent.schemas import ActionSuggestions, FinalAnswer, PrioritizedSkill, RouteRequest, SkillRoute, ToolCall, route_schema_for
 from agent.tools import describe_tools, run_tool
-from core.catalog import load_skills, skill_graph
-from core.fallback import fallback_route as rules_route, rank_skills, skill_entry, specificity_key
+from core.catalog import load_skills, skill_graph, truncate_words
+from core.fallback import (build_shortlist, expand_route, fallback_route as rules_route, rank_skills, skill_entry,
+                           specificity_key)
 from core.recommender import all_careers, load_career_vectors
-from core.shortlist import build_shortlist, expand_route
-from core.text import truncate_words
 
 log = logging.getLogger(__name__)
 
@@ -255,6 +254,8 @@ def _run_agent(request: RouteRequest, on_step: Callable[[dict], None] | None = N
     seen_calls: set = set()
     while True:
         step += 1
+        if step > config.MAX_LLM_CALLS:
+            return fail(f"El agente superó {config.MAX_LLM_CALLS} llamadas al modelo")
         try:
             res = generate(messages, step_schema)
         except Exception as exc:

@@ -2,7 +2,7 @@
   "nombre": "O*NET Mini Interest Profiler (Mini-IP)",
   "fuente": "https://onetinterestprofiler.org/es/ (Mi Próximo Paso, versión en español; textos tomados del cliente web oficial). Referencia: https://services.onetcenter.org/reference/mpp/ip/ip_questions_30",
   "licencia": "CC BY-ND 4.0 (copiar y redistribuir sin modificar, acreditando a las O*NET Career Exploration Tools como fuente original y enlazando la licencia: https://www.onetcenter.org/license_tools.html); alternativa: O*NET Tools Developer License",
-  "atribucion": "This page includes information from the O*NET Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY-ND 4.0 license. O*NET® is a trademark of USDOL/ETA.",
+  "atribucion": "Esta página incluye información de O*NET Career Exploration Tools, de la U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). La información se utiliza bajo la licencia CC BY-ND 4.0. O*NET® es una marca registrada de USDOL/ETA.",
   "escala": {
     "valores": [
       1,

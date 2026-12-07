@@ -1,32 +1,25 @@
-<!-- v0.2.0 | 2026-12-07 | Franco De Escondrillas Vázquez -->
+<!-- v0.3.1 | 2026-12-07 | Franco De Escondrillas Vázquez -->
 # Fuentes y licencias de los datos
 
-Ningún conjunto contiene datos de alumnos reales. Los archivos de `data/` se versionan ya generados; las descargas originales (`data/raw/`) no se incluyen.
-
 ### Test de intereses (`data/interest_test.json`)
-O*NET Mini Interest Profiler (30 reactivos, versión en español de Mi Próximo Paso). Los textos en español y la escala se tomaron **sin modificar** del cliente web oficial https://onetinterestprofiler.org/es/ (referencia: https://services.onetcenter.org/reference/mpp/ip/ip_questions_30). Licencia CC BY-ND 4.0 (https://www.onetcenter.org/license_tools.html): no se modifica el texto, incluso donde suena raro (reactivos 6 y 28).
-Atribución: "This page includes information from the O*NET Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY-ND 4.0 license. O*NET® is a trademark of USDOL/ETA." Solo para exploración, nunca para seleccionar.
-Puntuación: suma de los 5 reactivos de cada área (de 5 a 25). Es una decisión del proyecto, porque no se encontró una regla oficial publicada para el Mini-IP. El recomendador compara perfiles con similitud coseno, así que solo importa la forma relativa del perfil.
+O*NET Mini Interest Profiler (30 reactivos, versión en español de Mi Próximo Paso), tomado sin modificar de https://onetinterestprofiler.org/es/. Licencia [CC BY-ND 4.0](https://www.onetcenter.org/license_tools.html).
+"Esta página incluye información de O*NET Career Exploration Tools, de la U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). La información se utiliza bajo la licencia CC BY-ND 4.0. O*NET® es una marca registrada de USDOL/ETA."
+Solo para exploración, nunca para seleccionar. La puntuación (suma por área, de 5 a 25) es decisión del proyecto.
 
 ### Carreras del Tec (`data/careers.csv`)
-44 programas de licenciatura en español (sin los 7 programas de "Exploración" ni los 15 programas en inglés "B.A./B.S./Bachelor", fuera del alcance del MVP) tomados del índice de planes de estudio del Tec (https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm, actualizado el 2025-08-20). El código CIP 2020 es el que publica el Tec en ese índice. Información pública, citada.
+44 programas de licenciatura en español tomados del índice de planes de estudio del Tec (https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm, actualizado el 2025-08-20). El código CIP 2020 es el que publica el Tec en ese índice. Información pública, citada.
 
-### Carrera → RIASEC (`data/careers_riasec.csv`)
-Vector RIASEC (escala de 1 a 7) promedio de las ocupaciones O*NET ligadas a cada CIP, con el crosswalk CIP 2020 → SOC 2018 de NCES (https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx) y el archivo de intereses (escala OI) de O*NET 31.0 (https://www.onetcenter.org/database.html). Licencia CC BY 4.0; atribución a USDOL/ETA. Se excluyen los profesores postsecundarios (SOC 25-1), porque sesgan todo hacia S. Si un CIP no tiene ocupaciones se usa la familia de 4 dígitos; si tampoco, la carrera queda sin vector. INA usa un CIP propio del proyecto (14.1801), porque el 14.3101 del Tec no existe en CIP 2020, y LAD usa 50.0102 (Digital Arts), porque su 50.9999 del Tec no tiene ocupaciones ligadas; la columna `cip_usado` muestra el CIP aplicado.
+### Carrera → RIASEC (columnas `R` a `C`, `n_ocupaciones` y `cip_usado` de `data/careers.csv`)
+Promedio de los intereses (escala 1 a 7) de las ocupaciones ligadas a cada CIP, sin profesores postsecundarios (SOC 25-1). Fuentes: [crosswalk CIP 2020 → SOC 2018](https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx) (NCES) y [O*NET 31.0](https://www.onetcenter.org/database.html) (USDOL/ETA, CC BY 4.0).
+INA y LAD usan un CIP asignado por el proyecto; la columna `cip_usado` muestra el aplicado.
 
 ### Competencias del Tec (`data/tec_competencies.json`)
-**Transversales:** 7 competencias y 20 subcompetencias (SEG0100–SEG0702), con niveles A, B y C, tomadas de `DB_CompetenciasTransversales.pdf`, Anexos 1 y 2 (versión aprobada el 10 de enero de 2019).
-**Disciplinares:** las de ITC, LED y LDI (Plan 2026) se copiaron de SAMP ("Mostrar competencias" → descripción): https://samp.itesm.mx/Programas/VistaPrograma?clave=ITC26 (y LED26, LDI26). Se consultaron el 2026-12-06 con Claude en Chrome.
-El texto es literal (información institucional pública). El campo `area` distingue las disciplinares de las de Educación General.
+**Transversales:** 7 competencias y 20 subcompetencias (SEG0100–SEG0702), con niveles A, B y C, tomadas de [https://www.researchgate.net/](https://www.researchgate.net/profile/Norma-Tapia-Gardner/publication/348635250_Competencias_transversales_Una_vision_desde_el_modelo_educativo_TEC21/links/64cd396740a524707b958d54/Competencias-transversales-Una-vision-desde-el-modelo-educativo-TEC21.pdf).  
+**Disciplinares:** las de ITC, LED y LDI (Plan 2026) se copiaron de SAMP ("Mostrar competencias" → descripción): https://samp.itesm.mx/Programas/VistaPrograma?clave=ITC26
 
 ### Habilidades de prepa (`data/skills.json`)
-Nodos académicos ligados a los programas de estudio del Marco Curricular Común de la EMS, Modelo Educativo 2025 (SEP), publicados en https://dgb.sep.gob.mx/informacion-para-docentes/programas-de-estudio (carpeta `data/raw/mccems/`): `https://dgb.sep.gob.mx/storage/recursos/2025/09/` + `C1rup2PyU9-MCC_PENSAMIENTO-MATEMATICO.pdf`, `JZmc8tVhnJ-MCC_LENGUA-Y-COMUNICACION.pdf`, `dXnau4DE8W-MCC_INGLES.pdf`, `Funa9XEQmp-MCC_CULTURA-DIGITAL.pdf`, `7U6gjAhlX6-MCC_CIENCIAS-NATURALES.pdf`, `Pd0FKeX8a2-MCC_CIENCIAS-SOCIALES.pdf`, `9wAH58IzrO-MCC_PENSAMIENTO-FILOSOFICO.pdf` y `H4sa0TNb65-MCC_CONCIENCIA-HISTORICA.pdf`. Las descripciones son paráfrasis y la columna `fuente` cita semestre y propósito formativo; sin licencia abierta explícita (la SEP permite su reproducción sin fines de lucro y sin alterar el contenido), así que no se copia texto. Temario del EXANI-II como complemento. Estos programas reemplazan las "progresiones" de 2024.
-No verificado: el PDF `Progresiones_del_MCCEMS_2024_final.pdf` de educacionmediasuperior.sep.gob.mx responde 404 (por curl y por navegador), así que no se contrastó la numeración 2024; las competencias formativas de PrepaTec solo se confirmaron por nombre en https://tec.mx/es/prepatec (sin definiciones); y las marcas "propuesta del proyecto" y "SIN BASE MCCEMS" (CIE-05 circuitos, ING-03 B2) son decisiones de curaduría pendientes de revisión.
+Basadas en los [programas de estudio del MCCEMS 2025](https://dgb.sep.gob.mx/informacion-para-docentes/programas-de-estudio) (SEP), con el temario del EXANI-II como complemento. Las descripciones son paráfrasis; la columna `fuente` cita semestre y propósito formativo.
+Pendiente de revisión: las marcas "propuesta del proyecto" y "SIN BASE MCCEMS".
 
 ### Competencias disciplinares de todas las carreras
-- Fuente: SAMP, planes de estudio del Tec (opción "Mostrar competencias"), consultado el 2026-12-06. Índice de planes: https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm
-- Patrón de URL del plan: `https://samp.itesm.mx/Programas/VistaPrograma?clave=<CLAVE><AA>&modoVista=Default&idioma=ES&cols=0` (AA = año del plan, 26 en las carreras en español). Detalle de cada competencia: `https://samp.itesm.mx/Competencias/VistaPreliminarCompetencia?clave=<codigo>&lang=ES`.
-- Se recopilaron las 56 carreras del índice y el 2026-12-07 se integraron en `data/tec_competencies.json` (`disciplinares`) las 44 carreras en español que usa el proyecto; las 15 en inglés se descartaron. Texto de nombre, descripción y área tomado tal cual del sitio.
-- Solo ITC, LED y LDI tienen habilidades etiquetadas en `data/skills.json` (ruta completa); las demás muestran sus competencias pero aún no tienen ruta propia.
-- Ojo con las claves de dos letras (IC, IE, IM, IQ, LC, MC, MO): en el índice llevan un espacio, `clave=IC%2026`, y sin él SAMP responde "No disponible".
-- SAMP devuelve HTTP 400 "Request Too Long" después de unas 60 cargas seguidas porque se acumulan cookies; hay que borrar las cookies del dominio para seguir.
+Texto tomado tal cual de SAMP ("Mostrar competencias"), a partir del [índice de planes de estudio del Tec](https://sitios.itesm.mx/va/planes_de_estudio/2_1ES.htm), consultado el 2026-12-06. Cubre las 44 carreras en español; solo ITC, LED y LDI tienen ruta de habilidades.

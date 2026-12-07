@@ -1,4 +1,4 @@
-#  Franco De Escondrillas ft. Claude Code · 2026-12-06
+#  Franco De Escondrillas ft. Claude Code · 2026-12-07
 """Acceso al catálogo de habilidades: carga, grafo de prerrequisitos y validación de orden."""
 
 import json
@@ -10,6 +10,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import networkx as nx
 
 from config import SKILLS_FILE
+
+ELLIPSIS = "…"
+
+
+def truncate_words(text: str, max_chars: int) -> str:
+    """Recorta `text` a `max_chars` (incluida la elipsis) sin partir palabras; si cabe completo, lo devuelve igual."""
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars - len(ELLIPSIS)]
+    if not text[len(cut)].isspace():  # el corte cayó dentro de una palabra: se retrocede al espacio anterior
+        head, sep, _ = cut.rpartition(" ")
+        cut = head if sep else cut
+    return cut.rstrip(" ,;:.-") + ELLIPSIS
 
 
 def load_skills(path: Path = SKILLS_FILE) -> dict[str, dict]:

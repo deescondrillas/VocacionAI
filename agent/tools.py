@@ -1,4 +1,4 @@
-#  Franco De Escondrillas ft. Claude Code · 2026-12-06
+#  Franco De Escondrillas ft. Claude Code · 2026-12-07
 """Herramientas del agente. Todas devuelven {"ok": True, "resultado": ...} o {"ok": False, "error": "..."}; nunca lanzan."""
 
 import json
@@ -13,9 +13,8 @@ from pydantic import BaseModel, Field, ValidationError
 
 import config
 from core import skill_index
-from core.catalog import load_skills, skill_graph, topological_violations
+from core.catalog import load_skills, skill_graph, topological_violations, truncate_words
 from core.recommender import all_careers
-from core.text import truncate_words
 
 
 def _ok(result) -> dict:

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import networkx as nx
 
 from config import (
-    CAREERS_FILE, CAREERS_RIASEC_FILE, CIP_PATTERN, INTEREST_SCALE, INTEREST_TEST_FILE,
+    CAREERS_FILE, CIP_PATTERN, INTEREST_SCALE, INTEREST_TEST_FILE,
     ITEMS_PER_AREA, MAX_DIRECT_PREREQS, N_COMPETENCIES, N_INTEREST_ITEMS, N_SUBCOMPETENCIES,
     PILOT_CAREERS, PILOT_MIN_SKILLS, RIASEC, RIASEC_MAX, RIASEC_MIN, SKILL_DESC_MAX_WORDS,
     SKILL_DESC_MIN_WORDS, SKILL_FIELDS, SKILL_ID_PATTERN, SKILL_LEVELS, SKILL_TYPES, SKILLS_FILE,
@@ -51,8 +51,8 @@ def check_interest_test(test: dict) -> list[str]:
     return errors
 
 
-def check_careers(careers: list[dict], riasec: list[dict]) -> tuple[list[str], list[str]]:
-    """Valida carreras y vectores RIASEC. Devuelve (errores, avisos)."""
+def check_careers(careers: list[dict]) -> tuple[list[str], list[str]]:
+    """Valida carreras y sus vectores RIASEC. Devuelve (errores, avisos)."""
     errors, warnings = [], []
     keys = [c["clave"] for c in careers]
     dup = [k for k, n in Counter(keys).items() if n > 1]
@@ -64,27 +64,22 @@ def check_careers(careers: list[dict], riasec: list[dict]) -> tuple[list[str], l
     bad_cip = [c["clave"] for c in careers if not re.match(CIP_PATTERN, c.get("cip", ""))]
     if bad_cip:
         errors.append(f"CIP con formato inválido: {bad_cip}")
-    rkeys = [r["clave"] for r in riasec]
-    dup_r = [k for k, n in Counter(rkeys).items() if n > 1]
-    if dup_r:
-        errors.append(f"claves duplicadas en careers_riasec: {dup_r}")
-    unknown = sorted(set(rkeys) - set(keys))
-    if unknown:
-        errors.append(f"careers_riasec con claves fuera de careers: {unknown}")
-    out_of_range = []
-    for r in riasec:
+    out_of_range, without = [], []
+    for c in careers:
+        if not any(c.get(area) for area in RIASEC):
+            without.append(c["clave"])
+            continue
         for area in RIASEC:
             try:
-                ok = RIASEC_MIN <= float(r[area]) <= RIASEC_MAX
+                ok = RIASEC_MIN <= float(c[area]) <= RIASEC_MAX
             except (KeyError, ValueError):
                 ok = False
             if not ok:
-                out_of_range.append(f"{r['clave']}.{area}")
+                out_of_range.append(f"{c['clave']}.{area}")
     if out_of_range:
         errors.append(f"valores RIASEC fuera de [{RIASEC_MIN}, {RIASEC_MAX}]: {out_of_range}")
-    without = sorted(set(keys) - set(rkeys))
     if without:
-        warnings.append(f"carreras sin RIASEC: {without}")
+        warnings.append(f"carreras sin RIASEC: {sorted(without)}")
     return errors, warnings
 
 
@@ -216,8 +211,8 @@ def _report(name: str, errors: list[str], warnings: list[str] = ()) -> bool:
 def main() -> int:
     ok = True
     ok &= _report("interest_test.json", check_interest_test(json.loads(INTEREST_TEST_FILE.read_text(encoding="utf-8"))))
-    errs, warns = check_careers(_load_csv(CAREERS_FILE), _load_csv(CAREERS_RIASEC_FILE))
-    ok &= _report("careers.csv y careers_riasec.csv", errs, warns)
+    errs, warns = check_careers(_load_csv(CAREERS_FILE))
+    ok &= _report("careers.csv", errs, warns)
     comp = json.loads(TEC_COMPETENCIES_FILE.read_text(encoding="utf-8"))
     ok &= _report("tec_competencies.json", check_competencies(comp))
     if SKILLS_FILE.exists():

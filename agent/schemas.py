@@ -11,9 +11,8 @@ from pydantic import BaseModel, Field, RootModel, create_model, field_validator,
 
 import config
 from core.catalog import load_skills
-from core.interest_test import RiasecProfile
-from core.recommender import all_careers
-from core.shortlist import build_shortlist
+from core.fallback import build_shortlist
+from core.recommender import RiasecProfile, all_careers
 
 ToolName = Literal[config.TOOL_NAMES]  # type: ignore[valid-type]
 SkillState = Literal[config.SKILL_STATES]  # type: ignore[valid-type]
@@ -90,7 +89,7 @@ class RouteRequest(BaseModel):
 def route_schema_for(request: RouteRequest, shortlist_ids: list[str] | None = None) -> type[BaseModel]:
     """AgentStep específico de la solicitud: ids y carreras restringidos con enum (decodificación restringida).
 
-    Los ids son los de la lista corta (core/shortlist.py) sin las habilidades dominadas; las carreras, las de la solicitud.
+    Los ids son los de la lista corta (core/fallback.py) sin las habilidades dominadas; las carreras, las de la solicitud.
     Las clases estáticas siguen siendo la referencia de validación y tipado.
     """
     if shortlist_ids is None:
