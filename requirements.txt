@@ -4,15 +4,8 @@ sentence-transformers
 pydantic
 ollama
 tenacity
-google-genai
 pandas
 numpy
 networkx
-scikit-learn
-python-dotenv
-matplotlib
-jupyter
-openpyxl
 altair
-scipy
 httpx
